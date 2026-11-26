@@ -3,25 +3,24 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Darsh Singhvi studies business and mathematics at Carnegie Mellon University, with a focus on quantitative trading and markets.">
-  <meta name="theme-color" content="#0c0d0f">
+  <meta name="description" content="Darsh Singhvi studies mathematical sciences at Carnegie Mellon University and builds systematic trading strategies, options hedging bots and forecasting models.">
+  <meta name="theme-color" content="#0b0c0e">
   <title>Darsh Singhvi</title>
   <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..700&family=JetBrains+Mono:wght@400;500&display=swap">
-  <link rel="stylesheet" href="styles.css?v=race-9">
+  <link rel="stylesheet" href="styles.css?v=pole-1">
   <link rel="stylesheet" href="lap/intro.css?v=4">
   <script type="importmap">{ "imports": { "three": "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js", "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/" } }</script>
   <script>
-    // Play the intro lap on every load, unless the visitor arrives on a section link or prefers less motion
+    // A link with ?lap opens straight into the lap; otherwise the site loads as normal
     (function () {
       var q = new URLSearchParams(location.search);
-      // A link with ?lap opens straight into the lap; otherwise the site loads as normal
       if (q.has('lap')) { document.documentElement.classList.add('intro-on'); history.replaceState(null, '', location.pathname + location.hash); }
     })();
   </script>
-  <script src="script.js?v=race-9" defer></script>
+  <script src="script.js?v=pole-1" defer></script>
 </head>
 <body class="is-starting">
   <div class="intro" id="intro" data-phase="grid" role="region" aria-label="Intro lap of Silverstone">
@@ -33,7 +32,7 @@
     <article class="i-hero on">
       <p class="i-tag mono"><span>Silverstone · 1 lap</span><span class="i-lights" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span></p>
       <h1>Darsh<br>Singhvi</h1>
-      <p class="i-line">Business and mathematics at Carnegie Mellon. I work on quantitative trading, options pricing and the models behind market decisions.</p>
+      <p class="i-line">Mathematical sciences at Carnegie Mellon. I build systematic trading strategies, options hedging bots and the forecasts behind them.</p>
       <p class="i-hint mono">Five red lights, then one lap</p>
     </article>
     <div class="i-pops" aria-live="polite"></div>
@@ -62,9 +61,8 @@
   <!-- Lap minimap: the car drives one lap as you scroll the page -->
   <aside class="minimap" aria-hidden="true">
     <svg viewBox="20 30 450 245" class="minimap-svg">
-      <path class="track-base" d="M449.0 146.2 L459.4 191.0 L460.0 199.1 L458.8 205.6 L456.7 210.1 L451.8 215.7 L445.8 219.6 L438.1 223.2 L425.0 228.6 L412.1 234.0 L397.5 238.2 L388.4 240.4 L366.0 244.7 L346.7 247.9 L339.3 249.8 L332.7 253.6 L323.6 260.4 L318.3 263.5 L314.1 264.0 L309.0 263.7 L287.6 258.8 L279.4 259.5 L273.7 261.5 L269.1 265.0 L259.6 274.0 L255.0 276.5 L249.3 277.5 L243.9 276.9 L237.5 273.1 L232.4 267.8 L226.6 260.4 L222.0 254.6 L217.0 250.8 L207.7 246.9 L187.5 239.5 L78.0 198.5 L47.2 184.3 L39.6 180.2 L35.4 176.6 L32.2 172.1 L30.3 167.3 L30.0 162.6 L30.4 157.3 L31.7 152.7 L34.2 148.4 L38.7 144.5 L40.4 143.2 L50.4 136.8 L59.3 129.9 L66.3 122.9 L70.6 118.2 L75.0 113.0 L82.0 103.8 L100.8 83.0 L101.7 81.1 L101.6 78.6 L100.1 76.3 L92.3 69.8 L91.0 67.3 L90.9 64.7 L91.5 62.4 L94.0 59.0 L96.9 55.2 L101.7 50.4 L107.0 46.7 L112.6 43.8 L119.0 41.1 L121.6 40.5 L124.4 40.6 L127.1 41.7 L133.3 44.5 L211.8 88.9 L229.2 98.9 L232.6 101.1 L236.1 105.1 L238.1 110.2 L238.9 114.5 L239.2 120.6 L239.0 137.7 L239.1 143.3 L239.7 149.1 L241.5 155.4 L243.8 161.1 L247.5 166.0 L280.0 196.8 L281.8 198.9 L283.6 201.5 L284.3 204.3 L283.8 206.5 L282.3 208.8 L280.4 210.2 L260.6 219.0 L257.9 221.2 L256.5 223.9 L256.7 226.8 L258.6 229.8 L261.4 231.4 L264.3 232.3 L271.4 233.8 L277.4 235.0 L283.2 235.7 L288.8 235.7 L294.6 235.4 L300.6 234.1 L303.1 232.6 L306.1 229.0 L392.9 102.2 L394.4 98.9 L395.9 94.4 L396.0 89.0 L394.6 83.7 L391.1 78.6 L388.4 76.9 L384.6 76.1 L365.7 76.4 L361.7 75.7 L358.2 73.4 L355.6 69.5 L354.3 65.1 L354.9 59.9 L356.8 56.0 L359.4 53.4 L362.4 51.3 L366.0 50.5 L369.9 50.6 L376.5 52.5 L407.3 62.9 L413.4 66.8 L418.6 70.7 L425.2 76.4 L429.6 81.2 L433.4 87.5 L436.1 93.0 L439.4 105.1 Z"/>
-      <path class="track-done" d="M449.0 146.2 L459.4 191.0 L460.0 199.1 L458.8 205.6 L456.7 210.1 L451.8 215.7 L445.8 219.6 L438.1 223.2 L425.0 228.6 L412.1 234.0 L397.5 238.2 L388.4 240.4 L366.0 244.7 L346.7 247.9 L339.3 249.8 L332.7 253.6 L323.6 260.4 L318.3 263.5 L314.1 264.0 L309.0 263.7 L287.6 258.8 L279.4 259.5 L273.7 261.5 L269.1 265.0 L259.6 274.0 L255.0 276.5 L249.3 277.5 L243.9 276.9 L237.5 273.1 L232.4 267.8 L226.6 260.4 L222.0 254.6 L217.0 250.8 L207.7 246.9 L187.5 239.5 L78.0 198.5 L47.2 184.3 L39.6 180.2 L35.4 176.6 L32.2 172.1 L30.3 167.3 L30.0 162.6 L30.4 157.3 L31.7 152.7 L34.2 148.4 L38.7 144.5 L40.4 143.2 L50.4 136.8 L59.3 129.9 L66.3 122.9 L70.6 118.2 L75.0 113.0 L82.0 103.8 L100.8 83.0 L101.7 81.1 L101.6 78.6 L100.1 76.3 L92.3 69.8 L91.0 67.3 L90.9 64.7 L91.5 62.4 L94.0 59.0 L96.9 55.2 L101.7 50.4 L107.0 46.7 L112.6 43.8 L119.0 41.1 L121.6 40.5 L124.4 40.6 L127.1 41.7 L133.3 44.5 L211.8 88.9 L229.2 98.9 L232.6 101.1 L236.1 105.1 L238.1 110.2 L238.9 114.5 L239.2 120.6 L239.0 137.7 L239.1 143.3 L239.7 149.1 L241.5 155.4 L243.8 161.1 L247.5 166.0 L280.0 196.8 L281.8 198.9 L283.6 201.5 L284.3 204.3 L283.8 206.5 L282.3 208.8 L280.4 210.2 L260.6 219.0 L257.9 221.2 L256.5 223.9 L256.7 226.8 L258.6 229.8 L261.4 231.4 L264.3 232.3 L271.4 233.8 L277.4 235.0 L283.2 235.7 L288.8 235.7 L294.6 235.4 L300.6 234.1 L303.1 232.6 L306.1 229.0 L392.9 102.2 L394.4 98.9 L395.9 94.4 L396.0 89.0 L394.6 83.7 L391.1 78.6 L388.4 76.9 L384.6 76.1 L365.7 76.4 L361.7 75.7 L358.2 73.4 L355.6 69.5 L354.3 65.1 L354.9 59.9 L356.8 56.0 L359.4 53.4 L362.4 51.3 L366.0 50.5 L369.9 50.6 L376.5 52.5 L407.3 62.9 L413.4 66.8 L418.6 70.7 L425.2 76.4 L429.6 81.2 L433.4 87.5 L436.1 93.0 L439.4 105.1 Z"/>
-      
+      <path class="track-base" data-track/>
+      <path class="track-done" data-track/>
       <circle class="track-car" r="10" cx="0" cy="0"/>
     </svg>
     <div class="minimap-info">
@@ -75,32 +73,37 @@
   </aside>
 
   <main id="main">
-    <!-- Hero: start lights -->
+    <!-- Hero: start lights and the circuit map -->
     <section class="hero" id="top" aria-labelledby="hero-title">
       <div class="hero-inner">
         <div class="hero-text">
-          <div class="gantry" aria-hidden="true">
-            <span class="pod"><i></i><i></i></span><span class="pod"><i></i><i></i></span><span class="pod"><i></i><i></i></span><span class="pod"><i></i><i></i></span><span class="pod"><i></i><i></i></span>
-          </div>
-          <p class="hero-tag mono"><span class="status-text">Lights out and away we go</span></p>
+          <p class="hero-tag mono">
+            <span class="gantry" aria-hidden="true"><i class="pod"></i><i class="pod"></i><i class="pod"></i><i class="pod"></i><i class="pod"></i></span>
+            <span class="status-text">Lights out and away we go</span>
+          </p>
           <h1 id="hero-title"><span class="line">Darsh</span><span class="line">Singhvi</span></h1>
-          <p class="hero-subtitle">Business and mathematics at Carnegie Mellon. I work on quantitative trading, options pricing and the models behind market decisions.</p>
+          <p class="hero-subtitle">Mathematical sciences at Carnegie Mellon. I build systematic trading strategies, options hedging bots and the forecasts behind them.</p>
           <div class="hero-links">
-            <a class="button" href="?lap=1" data-drive><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="2"/><path d="M12 14v7M10 12H3.5M14 12h6.5"/></svg>Drive a lap
+            <a class="button" href="?lap=1" data-drive><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="2"/><path d="M12 14v7M10 12H3.5M14 12h6.5"/></svg>Drive a lap</a>
             <a class="button button-ghost" href="assets/Darsh_Singhvi_Resume.pdf" target="_blank" rel="noreferrer">Resume</a>
           </div>
+          <dl class="hero-grid mono" aria-label="Current standings">
+            <div><dt>Now</dt><dd>Co-founder, Burd Capital</dd></div>
+            <div><dt>Latest result</dt><dd>3rd / 16, Barclays hedging</dd></div>
+            <div><dt>Base</dt><dd>Pittsburgh, PA</dd></div>
+          </dl>
         </div>
 
         <figure class="circuit" aria-label="Site map drawn as a circuit">
-          <div class="circuit-head mono"><span class="circuit-name" title="5.891 km · 18 turns · home of the first ever F1 race, 1950">Circuit map</span><span class="circuit-lap">Lap 1 / 1</span></div>
+          <div class="circuit-head mono"><span class="circuit-name" title="5.891 km · 18 turns · home of the first ever F1 race, 1950">Silverstone · site map</span><span class="circuit-lap">Lap 1 / 1</span></div>
           <div class="circuit-stage" aria-hidden="true"><div class="circuit-scene"><div class="c-ground"></div><div class="c-extrude"></div>
           <svg class="circuit-svg" viewBox="20 30 450 258" aria-hidden="true">
-            <path class="c-edge" d="M449.0 146.2 L459.4 191.0 L460.0 199.1 L458.8 205.6 L456.7 210.1 L451.8 215.7 L445.8 219.6 L438.1 223.2 L425.0 228.6 L412.1 234.0 L397.5 238.2 L388.4 240.4 L366.0 244.7 L346.7 247.9 L339.3 249.8 L332.7 253.6 L323.6 260.4 L318.3 263.5 L314.1 264.0 L309.0 263.7 L287.6 258.8 L279.4 259.5 L273.7 261.5 L269.1 265.0 L259.6 274.0 L255.0 276.5 L249.3 277.5 L243.9 276.9 L237.5 273.1 L232.4 267.8 L226.6 260.4 L222.0 254.6 L217.0 250.8 L207.7 246.9 L187.5 239.5 L78.0 198.5 L47.2 184.3 L39.6 180.2 L35.4 176.6 L32.2 172.1 L30.3 167.3 L30.0 162.6 L30.4 157.3 L31.7 152.7 L34.2 148.4 L38.7 144.5 L40.4 143.2 L50.4 136.8 L59.3 129.9 L66.3 122.9 L70.6 118.2 L75.0 113.0 L82.0 103.8 L100.8 83.0 L101.7 81.1 L101.6 78.6 L100.1 76.3 L92.3 69.8 L91.0 67.3 L90.9 64.7 L91.5 62.4 L94.0 59.0 L96.9 55.2 L101.7 50.4 L107.0 46.7 L112.6 43.8 L119.0 41.1 L121.6 40.5 L124.4 40.6 L127.1 41.7 L133.3 44.5 L211.8 88.9 L229.2 98.9 L232.6 101.1 L236.1 105.1 L238.1 110.2 L238.9 114.5 L239.2 120.6 L239.0 137.7 L239.1 143.3 L239.7 149.1 L241.5 155.4 L243.8 161.1 L247.5 166.0 L280.0 196.8 L281.8 198.9 L283.6 201.5 L284.3 204.3 L283.8 206.5 L282.3 208.8 L280.4 210.2 L260.6 219.0 L257.9 221.2 L256.5 223.9 L256.7 226.8 L258.6 229.8 L261.4 231.4 L264.3 232.3 L271.4 233.8 L277.4 235.0 L283.2 235.7 L288.8 235.7 L294.6 235.4 L300.6 234.1 L303.1 232.6 L306.1 229.0 L392.9 102.2 L394.4 98.9 L395.9 94.4 L396.0 89.0 L394.6 83.7 L391.1 78.6 L388.4 76.9 L384.6 76.1 L365.7 76.4 L361.7 75.7 L358.2 73.4 L355.6 69.5 L354.3 65.1 L354.9 59.9 L356.8 56.0 L359.4 53.4 L362.4 51.3 L366.0 50.5 L369.9 50.6 L376.5 52.5 L407.3 62.9 L413.4 66.8 L418.6 70.7 L425.2 76.4 L429.6 81.2 L433.4 87.5 L436.1 93.0 L439.4 105.1 Z"/>
-            <path class="c-asphalt" d="M449.0 146.2 L459.4 191.0 L460.0 199.1 L458.8 205.6 L456.7 210.1 L451.8 215.7 L445.8 219.6 L438.1 223.2 L425.0 228.6 L412.1 234.0 L397.5 238.2 L388.4 240.4 L366.0 244.7 L346.7 247.9 L339.3 249.8 L332.7 253.6 L323.6 260.4 L318.3 263.5 L314.1 264.0 L309.0 263.7 L287.6 258.8 L279.4 259.5 L273.7 261.5 L269.1 265.0 L259.6 274.0 L255.0 276.5 L249.3 277.5 L243.9 276.9 L237.5 273.1 L232.4 267.8 L226.6 260.4 L222.0 254.6 L217.0 250.8 L207.7 246.9 L187.5 239.5 L78.0 198.5 L47.2 184.3 L39.6 180.2 L35.4 176.6 L32.2 172.1 L30.3 167.3 L30.0 162.6 L30.4 157.3 L31.7 152.7 L34.2 148.4 L38.7 144.5 L40.4 143.2 L50.4 136.8 L59.3 129.9 L66.3 122.9 L70.6 118.2 L75.0 113.0 L82.0 103.8 L100.8 83.0 L101.7 81.1 L101.6 78.6 L100.1 76.3 L92.3 69.8 L91.0 67.3 L90.9 64.7 L91.5 62.4 L94.0 59.0 L96.9 55.2 L101.7 50.4 L107.0 46.7 L112.6 43.8 L119.0 41.1 L121.6 40.5 L124.4 40.6 L127.1 41.7 L133.3 44.5 L211.8 88.9 L229.2 98.9 L232.6 101.1 L236.1 105.1 L238.1 110.2 L238.9 114.5 L239.2 120.6 L239.0 137.7 L239.1 143.3 L239.7 149.1 L241.5 155.4 L243.8 161.1 L247.5 166.0 L280.0 196.8 L281.8 198.9 L283.6 201.5 L284.3 204.3 L283.8 206.5 L282.3 208.8 L280.4 210.2 L260.6 219.0 L257.9 221.2 L256.5 223.9 L256.7 226.8 L258.6 229.8 L261.4 231.4 L264.3 232.3 L271.4 233.8 L277.4 235.0 L283.2 235.7 L288.8 235.7 L294.6 235.4 L300.6 234.1 L303.1 232.6 L306.1 229.0 L392.9 102.2 L394.4 98.9 L395.9 94.4 L396.0 89.0 L394.6 83.7 L391.1 78.6 L388.4 76.9 L384.6 76.1 L365.7 76.4 L361.7 75.7 L358.2 73.4 L355.6 69.5 L354.3 65.1 L354.9 59.9 L356.8 56.0 L359.4 53.4 L362.4 51.3 L366.0 50.5 L369.9 50.6 L376.5 52.5 L407.3 62.9 L413.4 66.8 L418.6 70.7 L425.2 76.4 L429.6 81.2 L433.4 87.5 L436.1 93.0 L439.4 105.1 Z"/>
-            <path class="c-sector" data-s="1" d="M449.0 146.2 L459.4 191.0 L460.0 199.1 L458.8 205.6 L456.7 210.1 L451.8 215.7 L445.8 219.6 L438.1 223.2 L425.0 228.6 L412.1 234.0 L397.5 238.2 L388.4 240.4 L366.0 244.7 L346.7 247.9 L339.3 249.8 L332.7 253.6 L323.6 260.4 L318.3 263.5 L314.1 264.0 L309.0 263.7 L287.6 258.8 L279.4 259.5 L273.7 261.5 L269.1 265.0 L259.6 274.0 L255.0 276.5 L249.3 277.5 L243.9 276.9 L237.5 273.1 L232.4 267.8 L226.6 260.4 L222.0 254.6 L217.0 250.8 L207.7 246.9 L187.5 239.5 L78.0 198.5 L47.2 184.3 L39.6 180.2 L35.4 176.6 L32.2 172.1 L30.3 167.3 L30.0 162.6 L30.4 157.3 L31.7 152.7 L34.2 148.4 L38.7 144.5 L40.4 143.2 L50.4 136.8 L59.3 129.9 L66.3 122.9 L70.6 118.2 L75.0 113.0 L82.0 103.8 L100.8 83.0 L101.7 81.1 L101.6 78.6 L100.1 76.3 L92.3 69.8 L91.0 67.3 L90.9 64.7 L91.5 62.4 L94.0 59.0 L96.9 55.2 L101.7 50.4 L107.0 46.7 L112.6 43.8 L119.0 41.1 L121.6 40.5 L124.4 40.6 L127.1 41.7 L133.3 44.5 L211.8 88.9 L229.2 98.9 L232.6 101.1 L236.1 105.1 L238.1 110.2 L238.9 114.5 L239.2 120.6 L239.0 137.7 L239.1 143.3 L239.7 149.1 L241.5 155.4 L243.8 161.1 L247.5 166.0 L280.0 196.8 L281.8 198.9 L283.6 201.5 L284.3 204.3 L283.8 206.5 L282.3 208.8 L280.4 210.2 L260.6 219.0 L257.9 221.2 L256.5 223.9 L256.7 226.8 L258.6 229.8 L261.4 231.4 L264.3 232.3 L271.4 233.8 L277.4 235.0 L283.2 235.7 L288.8 235.7 L294.6 235.4 L300.6 234.1 L303.1 232.6 L306.1 229.0 L392.9 102.2 L394.4 98.9 L395.9 94.4 L396.0 89.0 L394.6 83.7 L391.1 78.6 L388.4 76.9 L384.6 76.1 L365.7 76.4 L361.7 75.7 L358.2 73.4 L355.6 69.5 L354.3 65.1 L354.9 59.9 L356.8 56.0 L359.4 53.4 L362.4 51.3 L366.0 50.5 L369.9 50.6 L376.5 52.5 L407.3 62.9 L413.4 66.8 L418.6 70.7 L425.2 76.4 L429.6 81.2 L433.4 87.5 L436.1 93.0 L439.4 105.1 Z"/>
-            <path class="c-sector" data-s="2" d="M449.0 146.2 L459.4 191.0 L460.0 199.1 L458.8 205.6 L456.7 210.1 L451.8 215.7 L445.8 219.6 L438.1 223.2 L425.0 228.6 L412.1 234.0 L397.5 238.2 L388.4 240.4 L366.0 244.7 L346.7 247.9 L339.3 249.8 L332.7 253.6 L323.6 260.4 L318.3 263.5 L314.1 264.0 L309.0 263.7 L287.6 258.8 L279.4 259.5 L273.7 261.5 L269.1 265.0 L259.6 274.0 L255.0 276.5 L249.3 277.5 L243.9 276.9 L237.5 273.1 L232.4 267.8 L226.6 260.4 L222.0 254.6 L217.0 250.8 L207.7 246.9 L187.5 239.5 L78.0 198.5 L47.2 184.3 L39.6 180.2 L35.4 176.6 L32.2 172.1 L30.3 167.3 L30.0 162.6 L30.4 157.3 L31.7 152.7 L34.2 148.4 L38.7 144.5 L40.4 143.2 L50.4 136.8 L59.3 129.9 L66.3 122.9 L70.6 118.2 L75.0 113.0 L82.0 103.8 L100.8 83.0 L101.7 81.1 L101.6 78.6 L100.1 76.3 L92.3 69.8 L91.0 67.3 L90.9 64.7 L91.5 62.4 L94.0 59.0 L96.9 55.2 L101.7 50.4 L107.0 46.7 L112.6 43.8 L119.0 41.1 L121.6 40.5 L124.4 40.6 L127.1 41.7 L133.3 44.5 L211.8 88.9 L229.2 98.9 L232.6 101.1 L236.1 105.1 L238.1 110.2 L238.9 114.5 L239.2 120.6 L239.0 137.7 L239.1 143.3 L239.7 149.1 L241.5 155.4 L243.8 161.1 L247.5 166.0 L280.0 196.8 L281.8 198.9 L283.6 201.5 L284.3 204.3 L283.8 206.5 L282.3 208.8 L280.4 210.2 L260.6 219.0 L257.9 221.2 L256.5 223.9 L256.7 226.8 L258.6 229.8 L261.4 231.4 L264.3 232.3 L271.4 233.8 L277.4 235.0 L283.2 235.7 L288.8 235.7 L294.6 235.4 L300.6 234.1 L303.1 232.6 L306.1 229.0 L392.9 102.2 L394.4 98.9 L395.9 94.4 L396.0 89.0 L394.6 83.7 L391.1 78.6 L388.4 76.9 L384.6 76.1 L365.7 76.4 L361.7 75.7 L358.2 73.4 L355.6 69.5 L354.3 65.1 L354.9 59.9 L356.8 56.0 L359.4 53.4 L362.4 51.3 L366.0 50.5 L369.9 50.6 L376.5 52.5 L407.3 62.9 L413.4 66.8 L418.6 70.7 L425.2 76.4 L429.6 81.2 L433.4 87.5 L436.1 93.0 L439.4 105.1 Z"/>
-            <path class="c-sector" data-s="3" d="M449.0 146.2 L459.4 191.0 L460.0 199.1 L458.8 205.6 L456.7 210.1 L451.8 215.7 L445.8 219.6 L438.1 223.2 L425.0 228.6 L412.1 234.0 L397.5 238.2 L388.4 240.4 L366.0 244.7 L346.7 247.9 L339.3 249.8 L332.7 253.6 L323.6 260.4 L318.3 263.5 L314.1 264.0 L309.0 263.7 L287.6 258.8 L279.4 259.5 L273.7 261.5 L269.1 265.0 L259.6 274.0 L255.0 276.5 L249.3 277.5 L243.9 276.9 L237.5 273.1 L232.4 267.8 L226.6 260.4 L222.0 254.6 L217.0 250.8 L207.7 246.9 L187.5 239.5 L78.0 198.5 L47.2 184.3 L39.6 180.2 L35.4 176.6 L32.2 172.1 L30.3 167.3 L30.0 162.6 L30.4 157.3 L31.7 152.7 L34.2 148.4 L38.7 144.5 L40.4 143.2 L50.4 136.8 L59.3 129.9 L66.3 122.9 L70.6 118.2 L75.0 113.0 L82.0 103.8 L100.8 83.0 L101.7 81.1 L101.6 78.6 L100.1 76.3 L92.3 69.8 L91.0 67.3 L90.9 64.7 L91.5 62.4 L94.0 59.0 L96.9 55.2 L101.7 50.4 L107.0 46.7 L112.6 43.8 L119.0 41.1 L121.6 40.5 L124.4 40.6 L127.1 41.7 L133.3 44.5 L211.8 88.9 L229.2 98.9 L232.6 101.1 L236.1 105.1 L238.1 110.2 L238.9 114.5 L239.2 120.6 L239.0 137.7 L239.1 143.3 L239.7 149.1 L241.5 155.4 L243.8 161.1 L247.5 166.0 L280.0 196.8 L281.8 198.9 L283.6 201.5 L284.3 204.3 L283.8 206.5 L282.3 208.8 L280.4 210.2 L260.6 219.0 L257.9 221.2 L256.5 223.9 L256.7 226.8 L258.6 229.8 L261.4 231.4 L264.3 232.3 L271.4 233.8 L277.4 235.0 L283.2 235.7 L288.8 235.7 L294.6 235.4 L300.6 234.1 L303.1 232.6 L306.1 229.0 L392.9 102.2 L394.4 98.9 L395.9 94.4 L396.0 89.0 L394.6 83.7 L391.1 78.6 L388.4 76.9 L384.6 76.1 L365.7 76.4 L361.7 75.7 L358.2 73.4 L355.6 69.5 L354.3 65.1 L354.9 59.9 L356.8 56.0 L359.4 53.4 L362.4 51.3 L366.0 50.5 L369.9 50.6 L376.5 52.5 L407.3 62.9 L413.4 66.8 L418.6 70.7 L425.2 76.4 L429.6 81.2 L433.4 87.5 L436.1 93.0 L439.4 105.1 Z"/>
-            <path class="c-sector" data-s="4" d="M449.0 146.2 L459.4 191.0 L460.0 199.1 L458.8 205.6 L456.7 210.1 L451.8 215.7 L445.8 219.6 L438.1 223.2 L425.0 228.6 L412.1 234.0 L397.5 238.2 L388.4 240.4 L366.0 244.7 L346.7 247.9 L339.3 249.8 L332.7 253.6 L323.6 260.4 L318.3 263.5 L314.1 264.0 L309.0 263.7 L287.6 258.8 L279.4 259.5 L273.7 261.5 L269.1 265.0 L259.6 274.0 L255.0 276.5 L249.3 277.5 L243.9 276.9 L237.5 273.1 L232.4 267.8 L226.6 260.4 L222.0 254.6 L217.0 250.8 L207.7 246.9 L187.5 239.5 L78.0 198.5 L47.2 184.3 L39.6 180.2 L35.4 176.6 L32.2 172.1 L30.3 167.3 L30.0 162.6 L30.4 157.3 L31.7 152.7 L34.2 148.4 L38.7 144.5 L40.4 143.2 L50.4 136.8 L59.3 129.9 L66.3 122.9 L70.6 118.2 L75.0 113.0 L82.0 103.8 L100.8 83.0 L101.7 81.1 L101.6 78.6 L100.1 76.3 L92.3 69.8 L91.0 67.3 L90.9 64.7 L91.5 62.4 L94.0 59.0 L96.9 55.2 L101.7 50.4 L107.0 46.7 L112.6 43.8 L119.0 41.1 L121.6 40.5 L124.4 40.6 L127.1 41.7 L133.3 44.5 L211.8 88.9 L229.2 98.9 L232.6 101.1 L236.1 105.1 L238.1 110.2 L238.9 114.5 L239.2 120.6 L239.0 137.7 L239.1 143.3 L239.7 149.1 L241.5 155.4 L243.8 161.1 L247.5 166.0 L280.0 196.8 L281.8 198.9 L283.6 201.5 L284.3 204.3 L283.8 206.5 L282.3 208.8 L280.4 210.2 L260.6 219.0 L257.9 221.2 L256.5 223.9 L256.7 226.8 L258.6 229.8 L261.4 231.4 L264.3 232.3 L271.4 233.8 L277.4 235.0 L283.2 235.7 L288.8 235.7 L294.6 235.4 L300.6 234.1 L303.1 232.6 L306.1 229.0 L392.9 102.2 L394.4 98.9 L395.9 94.4 L396.0 89.0 L394.6 83.7 L391.1 78.6 L388.4 76.9 L384.6 76.1 L365.7 76.4 L361.7 75.7 L358.2 73.4 L355.6 69.5 L354.3 65.1 L354.9 59.9 L356.8 56.0 L359.4 53.4 L362.4 51.3 L366.0 50.5 L369.9 50.6 L376.5 52.5 L407.3 62.9 L413.4 66.8 L418.6 70.7 L425.2 76.4 L429.6 81.2 L433.4 87.5 L436.1 93.0 L439.4 105.1 Z"/>
+            <path class="c-edge" data-track/>
+            <path class="c-asphalt" data-track/>
+            <path class="c-sector" data-s="1" data-track/>
+            <path class="c-sector" data-s="2" data-track/>
+            <path class="c-sector" data-s="3" data-track/>
+            <path class="c-sector" data-s="4" data-track/>
             <path class="c-line" d="M449.0 146.2 L459.4 191.0 L460.0 199.1 L458.8 205.6 L456.7 210.1 L451.8 215.7 L445.8 219.6 L438.1 223.2 L425.0 228.6 L412.1 234.0 L397.5 238.2 L388.4 240.4 L366.0 244.7 L346.7 247.9 L339.3 249.8 L332.7 253.6 L323.6 260.4 L318.3 263.5 L314.1 264.0 L309.0 263.7 L287.6 258.8 L279.4 259.5 L273.7 261.5 L269.1 265.0 L259.6 274.0 L255.0 276.5 L249.3 277.5 L243.9 276.9 L237.5 273.1 L232.4 267.8 L226.6 260.4 L222.0 254.6 L217.0 250.8 L207.7 246.9 L187.5 239.5 L78.0 198.5 L47.2 184.3 L39.6 180.2 L35.4 176.6 L32.2 172.1 L30.3 167.3 L30.0 162.6 L30.4 157.3 L31.7 152.7 L34.2 148.4 L38.7 144.5 L40.4 143.2 L50.4 136.8 L59.3 129.9 L66.3 122.9 L70.6 118.2 L75.0 113.0 L82.0 103.8 L100.8 83.0 L101.7 81.1 L101.6 78.6 L100.1 76.3 L92.3 69.8 L91.0 67.3 L90.9 64.7 L91.5 62.4 L94.0 59.0 L96.9 55.2 L101.7 50.4 L107.0 46.7 L112.6 43.8 L119.0 41.1 L121.6 40.5 L124.4 40.6 L127.1 41.7 L133.3 44.5 L211.8 88.9 L229.2 98.9 L232.6 101.1 L236.1 105.1 L238.1 110.2 L238.9 114.5 L239.2 120.6 L239.0 137.7 L239.1 143.3 L239.7 149.1 L241.5 155.4 L243.8 161.1 L247.5 166.0 L280.0 196.8 L281.8 198.9 L283.6 201.5 L284.3 204.3 L283.8 206.5 L282.3 208.8 L280.4 210.2 L260.6 219.0 L257.9 221.2 L256.5 223.9 L256.7 226.8 L258.6 229.8 L261.4 231.4 L264.3 232.3 L271.4 233.8 L277.4 235.0 L283.2 235.7 L288.8 235.7 L294.6 235.4 L300.6 234.1 L303.1 232.6 L306.1 229.0 L392.9 102.2 L394.4 98.9 L395.9 94.4 L396.0 89.0 L394.6 83.7 L391.1 78.6 L388.4 76.9 L384.6 76.1 L365.7 76.4 L361.7 75.7 L358.2 73.4 L355.6 69.5 L354.3 65.1 L354.9 59.9 L356.8 56.0 L359.4 53.4 L362.4 51.3 L366.0 50.5 L369.9 50.6 L376.5 52.5 L407.3 62.9 L413.4 66.8 L418.6 70.7 L425.2 76.4 L429.6 81.2 L433.4 87.5 L436.1 93.0 L439.4 105.1 Z"/>
             <g class="c-ticks"></g>
             <g class="c-finish"><rect width="6" height="6"/><rect x="6" y="6" width="6" height="6"/><rect y="12" width="6" height="6"/><rect x="6" width="6" height="6" class="w"/><rect y="6" width="6" height="6" class="w"/><rect x="6" y="12" width="6" height="6" class="w"/></g>
@@ -112,130 +115,259 @@
             <li><a href="#education" data-s="1"><span class="mono">S1</span>Education<small>On the grid</small></a></li>
             <li><a href="#experience" data-s="2"><span class="mono">S2</span>Experience<small>Stints</small></a></li>
             <li><a href="#awards" data-s="3"><span class="mono">S3</span>Awards<small>Podiums</small></a></li>
-            <li><a href="#about" data-s="4"><span class="mono">S4</span>About<small>In the paddock</small></a></li>
+            <li><a href="#about" data-s="4"><span class="mono">S4</span>About<small>Paddock</small></a></li>
           </ol>
         </figure>
       </div>
-      <p class="scroll-hint mono" aria-hidden="true">Scroll to drive</p>
     </section>
 
     <!-- S1: Education -->
-    <section class="panel panel-grid" id="education" data-sector="1" data-label="Education" aria-labelledby="education-title">
+    <section class="panel" id="education" data-sector="1" data-label="Education" aria-labelledby="education-title">
       <div class="panel-inner">
         <header class="panel-head">
-          <p class="mono sector-tag"><b>S1</b> On the grid</p>
+          <p class="mono sector-tag"><b data-s="1">S1</b>On the grid</p>
           <h2 id="education-title">Education</h2>
-          <p>Business gives me the context. Mathematics gives me the tools. I like the space where the two meet.</p>
+          <p>Mathematics gives me the tools. Markets give me the questions. I like the space where the two meet.</p>
         </header>
         <div class="grid-slots">
-          <article class="slot slot-p1">
+          <article class="slot">
             <span class="slot-pos mono">P1</span>
             <h3>Carnegie Mellon University</h3>
-            <p class="slot-sub">B.S. in Business, additional major in Mathematics</p>
+            <p class="slot-sub">B.S. in Mathematical Sciences (intended)</p>
             <p class="slot-meta mono">Pittsburgh, PA · Expected May 2030</p>
-            <dl><dt>Coursework</dt><dd>Concepts of Mathematics, Matrices and Linear Transformations</dd><dt>Activities</dt><dd>CMU Quant Club, CMU Math Club, Scottie Ventures, Poker Club</dd></dl>
+            <dl><dt>Coursework</dt><dd>Concepts of Mathematics, Matrices and Linear Transformations</dd><dt>Activities</dt><dd>CMU Quant Club, CMU Math Club, Poker Club, Scottie Ventures</dd></dl>
           </article>
           <article class="slot slot-p2">
             <span class="slot-pos mono">P2</span>
             <h3>Garnet Valley High School</h3>
             <p class="slot-sub">Valedictorian · 4.30 weighted, 4.00 unweighted</p>
             <p class="slot-meta mono">Garnet Valley, PA · June 2026</p>
-            <dl><dt>Coursework</dt><dd>Multivariable Calculus, Calculus II, AP Statistics, AP Computer Science A, AP Micro and Macroeconomics</dd><dt>Activities</dt><dd>FBLA, Science Olympiad, National Honor Society, Finance Club, Bring a Smile Club, Marching Band</dd></dl>
+            <dl><dt>Coursework</dt><dd>Multivariable Calculus, Calculus II, AP Statistics, AP Computer Science A, AP Microeconomics, AP Macroeconomics</dd><dt>Activities</dt><dd>FBLA, Science Olympiad, National Honor Society, Finance Club, Bring a Smile Club, Marching Band, Varsity Ultimate Frisbee</dd></dl>
           </article>
         </div>
       </div>
     </section>
 
-    <!-- S2: Experience, a pinned horizontal straight -->
-    <section class="straight" id="experience" data-sector="2" data-label="Experience" aria-labelledby="experience-title">
-      <div class="straight-sticky">
-        <div class="streaks" aria-hidden="true"><span></span><span></span><span></span></div>
-        <header class="panel-head straight-head">
-          <p class="mono sector-tag"><b>S2</b> Stints</p>
-          <h2 id="experience-title">Experience</h2>
-          <div class="compounds mono" aria-label="Tyre key">
-            <span><i class="tyre tyre-s">S</i>Trading</span>
-            <span><i class="tyre tyre-m">M</i>Research and analysis</span>
-            <span><i class="tyre tyre-h">H</i>Leadership</span>
+    <!-- S2: Experience as a timing sheet, grouped by tyre compound -->
+    <section class="panel" id="experience" data-sector="2" data-label="Experience" aria-labelledby="experience-title">
+      <div class="panel-inner">
+        <header class="panel-head panel-head-wide">
+          <div>
+            <p class="mono sector-tag"><b data-s="2">S2</b>Stints</p>
+            <h2 id="experience-title">Experience</h2>
           </div>
+          <ul class="compounds mono" aria-label="Tyre key">
+            <li><i class="tyre tyre-s">S</i>Trading and quant research</li>
+            <li><i class="tyre tyre-m">M</i>Research and analysis</li>
+            <li><i class="tyre tyre-h">H</i>Leadership</li>
+          </ul>
         </header>
-        <div class="straight-track">
-          <div class="stints">
-            <article class="stint">
-              <div class="stint-top mono"><span><i class="tyre tyre-s">S</i>Stint 01</span><span>Nov 2026–Present</span></div>
-              <h3>Prediction Market Trading System</h3>
-              <p class="stint-role">Kalshi and Polymarket weather markets · Python, SQLite</p>
-              <p class="stint-result mono">+4.2% out of sample</p>
-              <ul><li>Built paper-trading bots for both venues with hard risk limits, queue-aware maker fill simulation and ~1s repricing on new weather reports.</li><li>Backtested on 16,000+ resolved events; the top maker strategy returned +4.2% out of sample (95% CI +2.6% to +5.8%).</li><li>Calibrated forecasts for all 65 stations still lost to market prices (log loss 0.212 vs 0.178), so I pivoted toward microstructure edges.</li></ul>
-            </article>
-            <article class="stint">
-              <div class="stint-top mono"><span><i class="tyre tyre-s">S</i>Stint 02</span><span>Sep 2026</span></div>
-              <h3>CMU MSCF Trading Competition</h3>
-              <p class="stint-role">Rotman volatility and ETF arbitrage bots · Python</p>
-              <p class="stint-result mono">1st / 170+ · Most Active Trader</p>
-              <ul><li>Solved implied volatility on 10 European options with Black-Scholes and traded the mispricings with delta hedging.</li><li>Built an ETF arbitrage and market-making bot that priced tender offers against basket value, profitable across all 31 practice heats.</li><li>Replayed 100+ recorded heats to compare variants; the volatility bot earned a median $125,000 per practice heat.</li></ul>
-            </article>
-            <article class="stint">
-              <div class="stint-top mono"><span><i class="tyre tyre-s">S</i>Stint 03</span><span>Oct 2026</span></div>
+
+        <div class="sheet">
+          <p class="sheet-group mono"><i class="tyre tyre-s">S</i>Soft compound · Trading and quant research</p>
+
+          <article class="stint">
+            <span class="stint-num mono">01</span>
+            <div class="stint-body">
+              <h3>Burd Capital</h3>
+              <p class="stint-role">Co-founder · Systematic event-contract fund on Kalshi and Polymarket</p>
+              <ul>
+                <li>Co-founded a systematic fund trading weather event contracts, now expanding into Bitcoin 15-minute and sports markets.</li>
+                <li>Built a 10-model calibrated weather ensemble whose live forecasts beat Kalshi prices on 798 settled station reports.</li>
+                <li>Backtested 16,000+ resolved events; the top strategy returned +4.2% out of sample, and quarter-Kelly sizing halved max drawdown.</li>
+                <li>Runs paper-trading bots on both venues with hard risk limits, queue-aware maker fill simulation and ~1s repricing on new weather reports.</li>
+              </ul>
+            </div>
+            <div class="stint-side">
+              <p class="stint-date mono">Nov 2026 – Present</p>
+              <p class="stint-figure">0.191<small>vs 0.228</small></p>
+              <p class="stint-caption mono">Log loss vs Kalshi prices</p>
+            </div>
+          </article>
+
+          <article class="stint">
+            <span class="stint-num mono">02</span>
+            <div class="stint-body">
+              <h3>BSCF x Barclays Hedging Competition</h3>
+              <p class="stint-role">Options hedging bot · 3rd of 16 in hedging, 4th of 16 overall</p>
+              <ul>
+                <li>Held a $990,000 account to $273 of average daily movement, 96% less than a shares-only hedge on the worst day (Oct 22, SPCX −9.1%).</li>
+                <li>Chose Day 0 matching option hedges across 175 scenarios, cutting SPY gamma from 62.9 to 0.3, then rebalanced delta daily with shares.</li>
+                <li>Co-built the bot with 2 teammates for a 10-day IBKR paper contest, running daily on a cloud server through the API.</li>
+              </ul>
+            </div>
+            <div class="stint-side">
+              <p class="stint-date mono">Oct – Nov 2026</p>
+              <p class="stint-figure">−96%</p>
+              <p class="stint-caption mono">Worst-day move vs shares-only hedge</p>
+            </div>
+          </article>
+
+          <article class="stint">
+            <span class="stint-num mono">03</span>
+            <div class="stint-body">
+              <h3>Open Quant Sprint 01</h3>
+              <p class="stint-role">Quant crypto researcher · Pairs trading on Binance perpetuals</p>
+              <ul>
+                <li>Independently replicated a pairs-trading track on 20 Binance USD-M perpetual futures (1h bars) in a public, audited backtesting harness.</li>
+                <li>Implemented a Kalman-filter dynamic hedge ratio (Joseph-form covariance update) and an Engle-Granger cointegration test from the spec.</li>
+                <li>Wrote 18 pytest tests checking my implementation against the merged reference code, covering missing data, look-ahead and edge cases.</li>
+              </ul>
+            </div>
+            <div class="stint-side">
+              <p class="stint-date mono">Nov 2026 – Present</p>
+              <p class="stint-figure">18</p>
+              <p class="stint-caption mono">Tests against the reference code</p>
+            </div>
+          </article>
+
+          <article class="stint">
+            <span class="stint-num mono">04</span>
+            <div class="stint-body">
+              <h3>MSCF x CMU Trading Competition</h3>
+              <p class="stint-role">Volatility and ETF arbitrage bots · Rotman Interactive Trader</p>
+              <ul>
+                <li>Built an options bot that solved implied volatility on 10 European options with Black-Scholes and traded the mispricings with delta hedging.</li>
+                <li>Built an ETF arbitrage and market-making bot that priced tender offers against basket value, profitable across all 31 practice heats.</li>
+                <li>Replayed 100+ recorded heats to compare every strategy variant. Won Most Active Trader (1st of 170+) and the Largest Comeback award live.</li>
+              </ul>
+            </div>
+            <div class="stint-side">
+              <p class="stint-date mono">Sep 2026</p>
+              <p class="stint-figure">$125K</p>
+              <p class="stint-caption mono">Median profit per practice heat</p>
+            </div>
+          </article>
+
+          <article class="stint">
+            <span class="stint-num mono">05</span>
+            <div class="stint-body">
               <h3>Introductory Finance Society</h3>
               <p class="stint-role">Trade pitch · Pittsburgh, PA</p>
-              <p class="stint-result mono">P1 · 1st place</p>
-              <ul><li>Won the October trade pitch with a long Mosaic (MOS) / short CF Industries (CF) fertilizer-sector pair trade.</li><li>Proposed a June 2027 MOS $20/$27.50 bull call debit spread and a CF $130/$150 bear call credit spread to cap downside on both legs.</li><li>Stress-tested it with Black-Scholes pricing, dollar-delta hedging, 400,000 Monte Carlo simulations and half-Kelly sizing.</li></ul>
-            </article>
-            <article class="stint">
-              <div class="stint-top mono"><span><i class="tyre tyre-s">S</i>Stint 04</span><span>2026</span></div>
+              <ul>
+                <li>Won 1st place pitching a long Mosaic (MOS) / short CF Industries (CF) relative-value pair trade in the fertilizer sector.</li>
+                <li>Proposed a June 2027 MOS $20/$27.50 bull call debit spread and a CF $130/$150 bear call credit spread to cap downside on both legs.</li>
+                <li>Stress-tested it with Black-Scholes pricing, dollar-delta hedging, 400,000 Monte Carlo simulations and half-Kelly sizing.</li>
+              </ul>
+            </div>
+            <div class="stint-side">
+              <p class="stint-date mono">Oct 2026</p>
+              <p class="stint-figure">P1</p>
+              <p class="stint-caption mono">1st place trade pitch</p>
+            </div>
+          </article>
+
+          <article class="stint">
+            <span class="stint-num mono">06</span>
+            <div class="stint-body">
               <h3>Susquehanna International Group</h3>
               <p class="stint-role">Quantitative Trading Discovery Program · Bala Cynwyd, PA</p>
-              <p class="stint-result mono">Selected · first-year cohort</p>
-              <ul><li>Trading, probability, quantitative analysis and market structure at a leading global market maker.</li><li>Applied expected value and decision frameworks to probability problem sets modeled on market makers’ daily trade-offs.</li><li>Studied execution, pricing and market structure across 3 market-making themes in workshops alongside SIG traders.</li></ul>
-            </article>
-            <article class="stint">
-              <div class="stint-top mono"><span><i class="tyre tyre-m">M</i>Stint 05</span><span>2024–2025</span></div>
-              <h3>AI and ML Research</h3>
-              <p class="stint-role">Lead researcher, three-person team · Northeastern University</p>
-              <p class="stint-result mono">5 models benchmarked</p>
-              <ul><li>Benchmarked FinBERT, FinGPT, GPT, RoBERTa and LLaMA on financial text and its sentiment labels, advised by a Northeastern professor.</li><li>Designed a workflow comparing model outputs across market data, financial text and predictions to locate each model’s edge.</li><li>Directed the team, prepared an MSAST 2025 submission and wrote the final report for faculty review.</li></ul>
-            </article>
-            <article class="stint">
-              <div class="stint-top mono"><span><i class="tyre tyre-m">M</i>Stint 06</span><span>2024–2025</span></div>
+              <ul>
+                <li>Selected for SIG’s first-year program on trading, probability, quantitative analysis and market structure.</li>
+                <li>Applied expected value and decision frameworks to probability problem sets modeled on market makers’ daily trade-offs.</li>
+                <li>Studied execution, pricing and market structure across 3 market-making themes in workshops alongside SIG traders.</li>
+              </ul>
+            </div>
+            <div class="stint-side">
+              <p class="stint-date mono">2026</p>
+              <p class="stint-figure">Selected</p>
+              <p class="stint-caption mono">First-year cohort</p>
+            </div>
+          </article>
+
+          <p class="sheet-group mono"><i class="tyre tyre-m">M</i>Medium compound · Research and analysis</p>
+
+          <article class="stint">
+            <span class="stint-num mono">07</span>
+            <div class="stint-body">
+              <h3>AI and Machine Learning Research</h3>
+              <p class="stint-role">Lead researcher, three-person team · Advised by a Northeastern University professor</p>
+              <ul>
+                <li>Benchmarked FinBERT, FinGPT, GPT, RoBERTa and LLaMA on financial text and its sentiment labels.</li>
+                <li>Designed a workflow comparing model outputs across non-macro market data, financial text and predictions to locate each model’s edge.</li>
+                <li>Directed the team, prepared an MSAST 2025 submission and wrote the final report for faculty review.</li>
+              </ul>
+            </div>
+            <div class="stint-side">
+              <p class="stint-date mono">2024 – 2025</p>
+              <p class="stint-figure">5</p>
+              <p class="stint-caption mono">Language models benchmarked</p>
+            </div>
+          </article>
+
+          <article class="stint">
+            <span class="stint-num mono">08</span>
+            <div class="stint-body">
               <h3>Baymont by Wyndham</h3>
               <p class="stint-role">Finance and operations intern · Milesburg, PA</p>
-              <p class="stint-result mono">+9.3% room revenue</p>
-              <ul><li>Built dynamic pricing models from seasonal demand, competitor rate positioning and booking patterns.</li><li>Guided room-level pricing across all room types, contributing to a 9.3% increase in total room revenue.</li><li>Prepared ROI analyses supporting $520,000 in renovation and investment decisions.</li></ul>
-            </article>
-            <article class="stint">
-              <div class="stint-top mono"><span><i class="tyre tyre-h">H</i>Stint 07</span><span>2022–Present</span></div>
+              <ul>
+                <li>Built dynamic pricing models from seasonal demand, competitor rate positioning and booking patterns.</li>
+                <li>Guided room-level pricing across all room types, contributing to a 9.3% increase in total room revenue.</li>
+                <li>Prepared ROI analyses supporting $520,000 in renovation and investment decisions.</li>
+              </ul>
+            </div>
+            <div class="stint-side">
+              <p class="stint-date mono">2024 – 2025</p>
+              <p class="stint-figure">+9.3%</p>
+              <p class="stint-caption mono">Total room revenue</p>
+            </div>
+          </article>
+
+          <p class="sheet-group mono"><i class="tyre tyre-h">H</i>Hard compound · Leadership</p>
+
+          <article class="stint">
+            <span class="stint-num mono">09</span>
+            <div class="stint-body">
               <h3>Future Business Leaders of America</h3>
-              <p class="stint-role">Region president · Anaheim, CA</p>
-              <p class="stint-result mono">15+ schools · 1,000+ members</p>
-              <ul><li>Direct a region of 15+ schools and 1,000+ members across programming, competitive events and chapter support.</li><li>Organized a regional conference for 700+ attendees: schedule, competition logistics and volunteers.</li><li>Raised $2,000+ in sponsorships from local businesses for programming, materials and awards.</li></ul>
-            </article>
-            <article class="stint">
-              <div class="stint-top mono"><span><i class="tyre tyre-h">H</i>Stint 08</span><span>2023–Present</span></div>
+              <p class="stint-role">Region president</p>
+              <ul>
+                <li>Direct a region of 15+ schools and 1,000+ members across programming, competitive events and chapter support all year.</li>
+                <li>Organized a regional conference for 700+ student attendees: event schedule, competition logistics and volunteers.</li>
+                <li>Raised $2,000+ in sponsorships from local businesses for conference programming, materials and awards.</li>
+              </ul>
+            </div>
+            <div class="stint-side">
+              <p class="stint-date mono">2022 – Present</p>
+              <p class="stint-figure">1,000+</p>
+              <p class="stint-caption mono">Members across 15+ schools</p>
+            </div>
+          </article>
+
+          <article class="stint">
+            <span class="stint-num mono">10</span>
+            <div class="stint-body">
               <h3>Catalyst Business Advising Service</h3>
               <p class="stint-role">Founder and president · Philadelphia, PA</p>
-              <p class="stint-result mono">15+ businesses · 4 countries</p>
-              <ul><li>Founded and manage a 40+ member team providing pro bono financial modeling and pitch-deck consulting to early-stage founders.</li><li>Supported 15+ businesses across 4 countries with market research, financial analysis and strategic recommendations.</li><li>Recruit and train student consultants in modeling and pitch-deck design, then match them to new clients.</li></ul>
-            </article>
-          </div>
+              <ul>
+                <li>Founded and manage a 40+ member team providing pro bono financial modeling and pitch-deck consulting to early-stage founders.</li>
+                <li>Supported 15+ businesses across 4 countries with market research, financial analysis and strategic recommendations.</li>
+                <li>Recruit and train student consultants in financial modeling and pitch-deck design, then match them to new clients.</li>
+              </ul>
+            </div>
+            <div class="stint-side">
+              <p class="stint-date mono">2023 – Present</p>
+              <p class="stint-figure">15+</p>
+              <p class="stint-caption mono">Businesses in 4 countries</p>
+            </div>
+          </article>
         </div>
-        <div class="straight-progress mono" aria-hidden="true"><span class="sp-bar"><i></i></span><span class="sp-count">01 / 08</span></div>
       </div>
     </section>
 
     <!-- S3: Awards on the podium -->
-    <section class="panel panel-podium" id="awards" data-sector="3" data-label="Awards" aria-labelledby="awards-title">
+    <section class="panel" id="awards" data-sector="3" data-label="Awards" aria-labelledby="awards-title">
       <div class="panel-inner podium-layout">
         <div class="podium-side">
           <header class="panel-head">
-            <p class="mono sector-tag"><b>S3</b> Podiums</p>
+            <p class="mono sector-tag"><b data-s="3">S3</b>Podiums</p>
             <h2 id="awards-title">Awards</h2>
             <p>Purple is the fastest sector on a timing screen. These are mine.</p>
           </header>
           <p class="mono classified-title">Also classified</p>
           <ol class="tower">
-            <li><span class="t-pos mono">4</span><span class="t-bar"></span><span class="t-name"><b>IFS Trade Pitch</b><small>Long MOS / short CF, October 2026</small></span><span class="t-gap mono purple">1st</span></li>
-            <li><span class="t-pos mono">5</span><span class="t-bar"></span><span class="t-name"><b>Varsity Ultimate Frisbee</b><small>Best Defensive Player; 13 points, 24 assists, 3x Man of the Match</small></span><span class="t-gap mono green">1 / 60</span></li>
+            <li><span class="t-pos mono">4</span><span class="t-name"><b>BSCF x Barclays Hedging</b><small>3rd of 16 in hedging, 4th of 16 overall</small></span><span class="t-gap mono">3rd / 16</span></li>
+            <li><span class="t-pos mono">5</span><span class="t-name"><b>IFS Trade Pitch</b><small>Long MOS / short CF, October 2026</small></span><span class="t-gap mono purple">1st</span></li>
+            <li><span class="t-pos mono">6</span><span class="t-name"><b>Varsity Ultimate Frisbee</b><small>Best Defensive Player · 13 points, 24 assists, 3x Man of the Match</small></span><span class="t-gap mono">1 / 60</span></li>
           </ol>
         </div>
         <div class="podium" role="list">
@@ -248,7 +380,7 @@
             <div class="step-block"><span>1</span></div>
           </div>
           <div class="step step-3" role="listitem">
-            <div class="step-card"><span class="t-gap mono green">1st, 1st, 3rd</span><h3>Science Olympiad</h3><p>UPenn, Princeton, PA states</p></div>
+            <div class="step-card"><span class="t-gap mono">1st, 1st, 3rd</span><h3>Science Olympiad</h3><p>UPenn and Princeton Invitationals, PA States</p></div>
             <div class="step-block"><span>3</span></div>
           </div>
         </div>
@@ -256,25 +388,30 @@
     </section>
 
     <!-- S4: About -->
-    <section class="panel panel-paddock" id="about" data-sector="4" data-label="About" aria-labelledby="about-title">
+    <section class="panel" id="about" data-sector="4" data-label="About" aria-labelledby="about-title">
       <div class="panel-inner paddock-layout">
         <header class="panel-head">
-          <p class="mono sector-tag"><b>S4</b> In the paddock</p>
+          <p class="mono sector-tag"><b data-s="4">S4</b>In the paddock</p>
           <h2 id="about-title">About me</h2>
-          <p>I like problems with a little uncertainty in them. That shows up in the way I work, and in what I do away from a screen. Formula 1 is where both meet.</p>
+          <p>I like problems with a little uncertainty in them. That shows up in how I work and in what I do away from a screen, from the poker table to race weekends.</p>
+          <p>I actively trade equities, options and Nasdaq-100 (MNQ) futures using Bloomberg, CapIQ and TradingView.</p>
         </header>
         <div class="setup">
-          <div class="setup-block">
-            <p class="mono setup-title">Interests</p>
-            <ul class="chips"><li class="chip-hot">Formula 1</li><li>NFL</li><li>Running</li><li>Ping pong</li><li>Tennis</li><li>Soccer</li><li>Poker</li></ul>
+          <div class="setup-row">
+            <p class="mono setup-title">Programming</p>
+            <ul class="chips"><li>Python</li><li>NumPy</li><li>pandas</li><li>scikit-learn</li><li>LightGBM</li><li>pytest</li><li>SQL</li><li>SQLite</li><li>C++</li><li>Java</li><li>JavaScript</li><li>Git</li></ul>
           </div>
-          <div class="setup-block">
-            <p class="mono setup-title">Toolkit</p>
-            <ul class="chips"><li>Python</li><li>NumPy</li><li>pandas</li><li>scikit-learn</li><li>SQL</li><li>JavaScript</li><li>Java</li><li>C++</li><li>Excel</li><li>Bloomberg</li><li>CapIQ</li><li>Germinal</li></ul>
+          <div class="setup-row">
+            <p class="mono setup-title">Quant methods</p>
+            <ul class="chips"><li>Probability calibration</li><li>Walk-forward backtesting</li><li>Bootstrap CIs</li><li>Kalman filters</li><li>Cointegration</li><li>Kelly sizing</li><li>Black-Scholes</li><li>Monte Carlo</li><li>Market making</li></ul>
           </div>
-          <div class="setup-block">
-            <p class="mono setup-title">Methods</p>
-            <ul class="chips"><li>Black-Scholes</li><li>Monte Carlo</li><li>Kelly sizing</li><li>Financial modeling</li><li>Backtesting</li><li>Market making</li></ul>
+          <div class="setup-row">
+            <p class="mono setup-title">Trading tools</p>
+            <ul class="chips"><li>Bloomberg</li><li>CapIQ</li><li>TradingView</li><li>Interactive Brokers API</li><li>Excel</li></ul>
+          </div>
+          <div class="setup-row">
+            <p class="mono setup-title">Off the clock</p>
+            <ul class="chips"><li class="chip-hot">Formula 1</li><li>Poker</li><li>NFL</li><li>Running</li><li>Ping pong</li><li>Tennis</li><li>Soccer</li></ul>
           </div>
         </div>
       </div>
@@ -284,7 +421,7 @@
     <section class="finish" id="contact" aria-labelledby="contact-title">
       <div class="chequer" aria-hidden="true"></div>
       <div class="finish-inner">
-        <p class="mono sector-tag"><b>Finish</b> Contact</p>
+        <p class="mono sector-tag"><b>Finish</b>Contact</p>
         <h2 id="contact-title">Box, box. Let’s talk</h2>
         <p class="finish-sub">Have a good question, a trade idea or an F1 take? Send it my way.</p>
         <a class="finish-email" href="mailto:contact.darshsinghvi@gmail.com">contact.darshsinghvi@gmail.com</a>

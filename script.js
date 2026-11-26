@@ -43,9 +43,10 @@ function startLights() {
     timers.push(setTimeout(() => {
       pod.classList.add('on');
       statusText.textContent = `Lights ${i + 1} / 5`;
-    }, 350 + i * 320));
+    }, 350 + i * 400));
   });
-  timers.push(setTimeout(lightsOut, 350 + 4 * 320 + 700));
+  // Like the real start, the hold before lights out is random so nobody can anticipate it
+  timers.push(setTimeout(lightsOut, 350 + 4 * 400 + 500 + Math.random() * 1000));
   ['wheel', 'touchstart', 'keydown'].forEach((type) => window.addEventListener(type, lightsOut, { once: true, passive: true }));
 }
 
@@ -86,7 +87,8 @@ const heroCar = document.querySelector('.c-car');
 const lapLabel = document.querySelector('.circuit-lap');
 const sectorPaths = [...document.querySelectorAll('.c-sector')];
 const heroLen = circuitLine.getTotalLength();
-const splits = [0, 0.3, 0.54, 0.79, 1];
+// Three timing sectors, as on a real lap. The paddock (About) sits off the racing line
+const splits = [0, 0.33, 0.7, 1];
 
 circuitLine.style.strokeDasharray = heroLen;
 circuitLine.style.strokeDashoffset = body.classList.contains('is-go') ? 0 : heroLen;
@@ -185,7 +187,7 @@ if (!reducedMotion && window.matchMedia('(hover: hover)').matches) {
 
 // Sector boundary ticks
 const tickGroup = document.querySelector('.c-ticks');
-splits.slice(1, 4).forEach((f) => {
+splits.slice(1, 3).forEach((f) => {
   const l = f * heroLen;
   const p0 = circuitLine.getPointAtLength(l - 1);
   const p1 = circuitLine.getPointAtLength(l + 1);
@@ -224,7 +226,7 @@ function driveHeroLap() {
 
 document.querySelectorAll('.circuit-legend a').forEach((a) => {
   const n = Number(a.dataset.s);
-  const on = () => { if (lapDone) { lightSector(n); lapLabel.textContent = a.textContent.replace(/^S\d/, `S${n} · `).replace(/([a-z])([A-Z])/, '$1 · $2'); } };
+  const on = () => { if (lapDone) { lightSector(n); lapLabel.textContent = `${a.querySelector('.mono').textContent} · ${a.childNodes[1].textContent.trim()}`; } };
   const off = () => { if (lapDone) { lightSector(0); lapLabel.textContent = 'Pick a sector'; } };
   a.addEventListener('mouseenter', on); a.addEventListener('focus', on);
   a.addEventListener('mouseleave', off); a.addEventListener('blur', off);
@@ -281,6 +283,7 @@ function frame() {
     b.classList.toggle('current', n === current);
   });
   if (current === 5) { sectorNum.textContent = 'Finish'; sectorLabel.textContent = 'Chequered flag'; }
+  else if (current === 4) { sectorNum.textContent = 'Pit'; sectorLabel.textContent = 'Paddock'; }
   else if (current > 0) {
     const s = sections.find((x) => x.dataset.sector === String(current));
     sectorNum.textContent = `S${current}`;

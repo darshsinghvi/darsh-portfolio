@@ -10,7 +10,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..700&family=JetBrains+Mono:wght@400;500&display=swap">
-  <link rel="stylesheet" href="styles.css?v=pole-1">
+  <link rel="stylesheet" href="styles.css?v=pole-2">
   <link rel="stylesheet" href="lap/intro.css?v=4">
   <script type="importmap">{ "imports": { "three": "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js", "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/" } }</script>
   <script>
@@ -20,7 +20,7 @@
       if (q.has('lap')) { document.documentElement.classList.add('intro-on'); history.replaceState(null, '', location.pathname + location.hash); }
     })();
   </script>
-  <script src="script.js?v=pole-1" defer></script>
+  <script src="script.js?v=pole-2" defer></script>
 </head>
 <body class="is-starting">
   <div class="intro" id="intro" data-phase="grid" role="region" aria-label="Intro lap of Silverstone">
@@ -69,7 +69,7 @@
       <span class="minimap-sector">S0</span>
       <span class="minimap-label">Lights out</span>
     </div>
-    <ol class="sector-bars"><li data-s="1"></li><li data-s="2"></li><li data-s="3"></li><li data-s="4"></li></ol>
+    <ol class="sector-bars"><li data-s="1"></li><li data-s="2"></li><li data-s="3"></li></ol>
   </aside>
 
   <main id="main">
@@ -103,7 +103,6 @@
             <path class="c-sector" data-s="1" data-track/>
             <path class="c-sector" data-s="2" data-track/>
             <path class="c-sector" data-s="3" data-track/>
-            <path class="c-sector" data-s="4" data-track/>
             <path class="c-line" d="M449.0 146.2 L459.4 191.0 L460.0 199.1 L458.8 205.6 L456.7 210.1 L451.8 215.7 L445.8 219.6 L438.1 223.2 L425.0 228.6 L412.1 234.0 L397.5 238.2 L388.4 240.4 L366.0 244.7 L346.7 247.9 L339.3 249.8 L332.7 253.6 L323.6 260.4 L318.3 263.5 L314.1 264.0 L309.0 263.7 L287.6 258.8 L279.4 259.5 L273.7 261.5 L269.1 265.0 L259.6 274.0 L255.0 276.5 L249.3 277.5 L243.9 276.9 L237.5 273.1 L232.4 267.8 L226.6 260.4 L222.0 254.6 L217.0 250.8 L207.7 246.9 L187.5 239.5 L78.0 198.5 L47.2 184.3 L39.6 180.2 L35.4 176.6 L32.2 172.1 L30.3 167.3 L30.0 162.6 L30.4 157.3 L31.7 152.7 L34.2 148.4 L38.7 144.5 L40.4 143.2 L50.4 136.8 L59.3 129.9 L66.3 122.9 L70.6 118.2 L75.0 113.0 L82.0 103.8 L100.8 83.0 L101.7 81.1 L101.6 78.6 L100.1 76.3 L92.3 69.8 L91.0 67.3 L90.9 64.7 L91.5 62.4 L94.0 59.0 L96.9 55.2 L101.7 50.4 L107.0 46.7 L112.6 43.8 L119.0 41.1 L121.6 40.5 L124.4 40.6 L127.1 41.7 L133.3 44.5 L211.8 88.9 L229.2 98.9 L232.6 101.1 L236.1 105.1 L238.1 110.2 L238.9 114.5 L239.2 120.6 L239.0 137.7 L239.1 143.3 L239.7 149.1 L241.5 155.4 L243.8 161.1 L247.5 166.0 L280.0 196.8 L281.8 198.9 L283.6 201.5 L284.3 204.3 L283.8 206.5 L282.3 208.8 L280.4 210.2 L260.6 219.0 L257.9 221.2 L256.5 223.9 L256.7 226.8 L258.6 229.8 L261.4 231.4 L264.3 232.3 L271.4 233.8 L277.4 235.0 L283.2 235.7 L288.8 235.7 L294.6 235.4 L300.6 234.1 L303.1 232.6 L306.1 229.0 L392.9 102.2 L394.4 98.9 L395.9 94.4 L396.0 89.0 L394.6 83.7 L391.1 78.6 L388.4 76.9 L384.6 76.1 L365.7 76.4 L361.7 75.7 L358.2 73.4 L355.6 69.5 L354.3 65.1 L354.9 59.9 L356.8 56.0 L359.4 53.4 L362.4 51.3 L366.0 50.5 L369.9 50.6 L376.5 52.5 L407.3 62.9 L413.4 66.8 L418.6 70.7 L425.2 76.4 L429.6 81.2 L433.4 87.5 L436.1 93.0 L439.4 105.1 Z"/>
             <g class="c-ticks"></g>
             <g class="c-finish"><rect width="6" height="6"/><rect x="6" y="6" width="6" height="6"/><rect y="12" width="6" height="6"/><rect x="6" width="6" height="6" class="w"/><rect y="6" width="6" height="6" class="w"/><rect x="6" y="12" width="6" height="6" class="w"/></g>
@@ -115,7 +114,7 @@
             <li><a href="#education" data-s="1"><span class="mono">S1</span>Education<small>On the grid</small></a></li>
             <li><a href="#experience" data-s="2"><span class="mono">S2</span>Experience<small>Stints</small></a></li>
             <li><a href="#awards" data-s="3"><span class="mono">S3</span>Awards<small>Podiums</small></a></li>
-            <li><a href="#about" data-s="4"><span class="mono">S4</span>About<small>Paddock</small></a></li>
+            <li><a href="#about" data-s="4"><span class="mono">Pit</span>About<small>Paddock</small></a></li>
           </ol>
         </figure>
       </div>
@@ -387,11 +386,11 @@
       </div>
     </section>
 
-    <!-- S4: About -->
-    <section class="panel" id="about" data-sector="4" data-label="About" aria-labelledby="about-title">
+    <!-- Paddock: About -->
+    <section class="panel" id="about" data-sector="4" data-label="Paddock" aria-labelledby="about-title">
       <div class="panel-inner paddock-layout">
         <header class="panel-head">
-          <p class="mono sector-tag"><b data-s="4">S4</b>In the paddock</p>
+          <p class="mono sector-tag"><b>Pit</b>In the paddock</p>
           <h2 id="about-title">About me</h2>
           <p>I like problems with a little uncertainty in them. That shows up in how I work and in what I do away from a screen, from the poker table to race weekends.</p>
           <p>I actively trade equities, options and Nasdaq-100 (MNQ) futures using Bloomberg, CapIQ and TradingView.</p>

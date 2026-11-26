@@ -4,13 +4,13 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="description" content="Darsh Singhvi studies mathematical sciences at Carnegie Mellon University and builds systematic trading strategies, options hedging bots and forecasting models.">
-  <meta name="theme-color" content="#0b0c0e">
+  <meta name="theme-color" content="#0a0a0c">
   <title>Darsh Singhvi</title>
   <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..700&family=JetBrains+Mono:wght@400;500&display=swap">
-  <link rel="stylesheet" href="styles.css?v=pole-2">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:ital,wdth,wght@0,62..125,400..900;1,62..125,400..900&family=Titillium+Web:wght@400;600;700&family=JetBrains+Mono:wght@400;500&display=swap">
+  <link rel="stylesheet" href="styles.css?v=gp-2">
   <link rel="stylesheet" href="lap/intro.css?v=4">
   <script type="importmap">{ "imports": { "three": "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js", "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/" } }</script>
   <script>
@@ -20,7 +20,8 @@
       if (q.has('lap')) { document.documentElement.classList.add('intro-on'); history.replaceState(null, '', location.pathname + location.hash); }
     })();
   </script>
-  <script src="script.js?v=pole-2" defer></script>
+  <script src="script.js?v=gp-2" defer></script>
+  <script type="module" src="hero3d.js?v=gp-2"></script>
 </head>
 <body class="is-starting">
   <div class="intro" id="intro" data-phase="grid" role="region" aria-label="Intro lap of Silverstone">
@@ -50,7 +51,7 @@
   <a class="skip-link" href="#main">Skip to content</a>
 
   <header class="site-header">
-    <a class="wordmark" href="#top" aria-label="Darsh Singhvi, home"><span class="wordmark-num">DS</span>Darsh Singhvi</a>
+    <a class="wordmark" href="#top" aria-label="Darsh Singhvi, home"><span class="wordmark-num">DS</span><span class="wordmark-name">Darsh <b>Singhvi</b></span></a>
     <nav class="site-nav" id="site-nav" aria-label="Primary navigation">
       <a href="#education">Education</a><a href="#experience">Experience</a><a href="#awards">Awards</a><a href="#about">About</a><a href="?lap=1" class="nav-drive" data-drive>Drive a lap</a>
       <a class="nav-resume" href="assets/Darsh_Singhvi_Resume.pdf" target="_blank" rel="noreferrer">Resume</a>
@@ -58,374 +59,358 @@
     <button class="menu-button" type="button" aria-expanded="false" aria-controls="site-nav">Menu</button>
   </header>
 
-  <!-- Lap minimap: the car drives one lap as you scroll the page -->
-  <aside class="minimap" aria-hidden="true">
-    <svg viewBox="20 30 450 245" class="minimap-svg">
-      <path class="track-base" data-track/>
-      <path class="track-done" data-track/>
-      <circle class="track-car" r="10" cx="0" cy="0"/>
-    </svg>
-    <div class="minimap-info">
-      <span class="minimap-sector">S0</span>
-      <span class="minimap-label">Lights out</span>
-    </div>
-    <ol class="sector-bars"><li data-s="1"></li><li data-s="2"></li><li data-s="3"></li></ol>
+  <!-- Timing tower: the page as a running order, like the leaderboard on a race broadcast -->
+  <aside class="tower" aria-label="Sections">
+    <div class="tower-head"><span class="tower-logo">DS</span><span class="tower-lap">Lap <b class="tower-n">1</b>/5</span></div>
+    <ol class="tower-list">
+      <li><a href="#education" data-i="1"><span class="tw-pos">1</span><i class="tw-bar" style="--c: var(--red)"></i><span class="tw-code">EDU</span><span class="tw-gap">Grid</span></a></li>
+      <li><a href="#experience" data-i="2"><span class="tw-pos">2</span><i class="tw-bar" style="--c: var(--blue)"></i><span class="tw-code">EXP</span><span class="tw-gap">10 stints</span></a></li>
+      <li><a href="#awards" data-i="3"><span class="tw-pos">3</span><i class="tw-bar" style="--c: var(--yellow)"></i><span class="tw-code">POD</span><span class="tw-gap">7 podiums</span></a></li>
+      <li><a href="#about" data-i="4"><span class="tw-pos">4</span><i class="tw-bar" style="--c: var(--silver)"></i><span class="tw-code">PIT</span><span class="tw-gap">Setup</span></a></li>
+      <li><a href="#contact" data-i="5"><span class="tw-pos">5</span><i class="tw-bar" style="--c: var(--green)"></i><span class="tw-code">BOX</span><span class="tw-gap">Radio</span></a></li>
+    </ol>
+    <div class="tower-foot"><span>Race progress</span><b class="tower-prog">0%</b></div>
+    <div class="tower-track"><i></i></div>
   </aside>
 
   <main id="main">
-    <!-- Hero: start lights and the circuit map -->
+    <!-- Hero: start lights, then the garage lights come up on the car -->
     <section class="hero" id="top" aria-labelledby="hero-title">
-      <div class="hero-inner">
-        <div class="hero-text">
-          <p class="hero-tag mono">
-            <span class="gantry" aria-hidden="true"><i class="pod"></i><i class="pod"></i><i class="pod"></i><i class="pod"></i><i class="pod"></i></span>
-            <span class="status-text">Lights out and away we go</span>
-          </p>
-          <h1 id="hero-title"><span class="line">Darsh</span><span class="line">Singhvi</span></h1>
-          <p class="hero-subtitle">Mathematical sciences at Carnegie Mellon. I build systematic trading strategies, options hedging bots and the forecasts behind them.</p>
-          <div class="hero-links">
-            <a class="button" href="?lap=1" data-drive><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="2"/><path d="M12 14v7M10 12H3.5M14 12h6.5"/></svg>Drive a lap</a>
-            <a class="button button-ghost" href="assets/Darsh_Singhvi_Resume.pdf" target="_blank" rel="noreferrer">Resume</a>
-          </div>
-          <dl class="hero-grid mono" aria-label="Current standings">
-            <div><dt>Now</dt><dd>Co-founder, Burd Capital</dd></div>
-            <div><dt>Latest result</dt><dd>3rd / 16, Barclays hedging</dd></div>
-            <div><dt>Base</dt><dd>Pittsburgh, PA</dd></div>
-          </dl>
-        </div>
+      <div class="hero-type" aria-hidden="true">SIN</div>
+      <canvas class="hero-canvas" aria-hidden="true"></canvas>
+      <div class="hero-shade" aria-hidden="true"></div>
 
-        <figure class="circuit" aria-label="Site map drawn as a circuit">
-          <div class="circuit-head mono"><span class="circuit-name" title="5.891 km · 18 turns · home of the first ever F1 race, 1950">Silverstone · site map</span><span class="circuit-lap">Lap 1 / 1</span></div>
-          <div class="circuit-stage" aria-hidden="true"><div class="circuit-scene"><div class="c-ground"></div><div class="c-extrude"></div>
-          <svg class="circuit-svg" viewBox="20 30 450 258" aria-hidden="true">
-            <path class="c-edge" data-track/>
-            <path class="c-asphalt" data-track/>
-            <path class="c-sector" data-s="1" data-track/>
-            <path class="c-sector" data-s="2" data-track/>
-            <path class="c-sector" data-s="3" data-track/>
-            <path class="c-line" d="M449.0 146.2 L459.4 191.0 L460.0 199.1 L458.8 205.6 L456.7 210.1 L451.8 215.7 L445.8 219.6 L438.1 223.2 L425.0 228.6 L412.1 234.0 L397.5 238.2 L388.4 240.4 L366.0 244.7 L346.7 247.9 L339.3 249.8 L332.7 253.6 L323.6 260.4 L318.3 263.5 L314.1 264.0 L309.0 263.7 L287.6 258.8 L279.4 259.5 L273.7 261.5 L269.1 265.0 L259.6 274.0 L255.0 276.5 L249.3 277.5 L243.9 276.9 L237.5 273.1 L232.4 267.8 L226.6 260.4 L222.0 254.6 L217.0 250.8 L207.7 246.9 L187.5 239.5 L78.0 198.5 L47.2 184.3 L39.6 180.2 L35.4 176.6 L32.2 172.1 L30.3 167.3 L30.0 162.6 L30.4 157.3 L31.7 152.7 L34.2 148.4 L38.7 144.5 L40.4 143.2 L50.4 136.8 L59.3 129.9 L66.3 122.9 L70.6 118.2 L75.0 113.0 L82.0 103.8 L100.8 83.0 L101.7 81.1 L101.6 78.6 L100.1 76.3 L92.3 69.8 L91.0 67.3 L90.9 64.7 L91.5 62.4 L94.0 59.0 L96.9 55.2 L101.7 50.4 L107.0 46.7 L112.6 43.8 L119.0 41.1 L121.6 40.5 L124.4 40.6 L127.1 41.7 L133.3 44.5 L211.8 88.9 L229.2 98.9 L232.6 101.1 L236.1 105.1 L238.1 110.2 L238.9 114.5 L239.2 120.6 L239.0 137.7 L239.1 143.3 L239.7 149.1 L241.5 155.4 L243.8 161.1 L247.5 166.0 L280.0 196.8 L281.8 198.9 L283.6 201.5 L284.3 204.3 L283.8 206.5 L282.3 208.8 L280.4 210.2 L260.6 219.0 L257.9 221.2 L256.5 223.9 L256.7 226.8 L258.6 229.8 L261.4 231.4 L264.3 232.3 L271.4 233.8 L277.4 235.0 L283.2 235.7 L288.8 235.7 L294.6 235.4 L300.6 234.1 L303.1 232.6 L306.1 229.0 L392.9 102.2 L394.4 98.9 L395.9 94.4 L396.0 89.0 L394.6 83.7 L391.1 78.6 L388.4 76.9 L384.6 76.1 L365.7 76.4 L361.7 75.7 L358.2 73.4 L355.6 69.5 L354.3 65.1 L354.9 59.9 L356.8 56.0 L359.4 53.4 L362.4 51.3 L366.0 50.5 L369.9 50.6 L376.5 52.5 L407.3 62.9 L413.4 66.8 L418.6 70.7 L425.2 76.4 L429.6 81.2 L433.4 87.5 L436.1 93.0 L439.4 105.1 Z"/>
-            <g class="c-ticks"></g>
-            <g class="c-finish"><rect width="6" height="6"/><rect x="6" y="6" width="6" height="6"/><rect y="12" width="6" height="6"/><rect x="6" width="6" height="6" class="w"/><rect y="6" width="6" height="6" class="w"/><rect x="6" y="12" width="6" height="6" class="w"/></g>
-            <g class="c-drs"></g>
-            <circle class="c-car" r="7" cx="0" cy="0"/>
-          </svg>
-          <div class="c-pins"></div></div></div>
-          <ol class="circuit-legend">
-            <li><a href="#education" data-s="1"><span class="mono">S1</span>Education<small>On the grid</small></a></li>
-            <li><a href="#experience" data-s="2"><span class="mono">S2</span>Experience<small>Stints</small></a></li>
-            <li><a href="#awards" data-s="3"><span class="mono">S3</span>Awards<small>Podiums</small></a></li>
-            <li><a href="#about" data-s="4"><span class="mono">Pit</span>About<small>Paddock</small></a></li>
-          </ol>
-        </figure>
+      <div class="gantry" aria-hidden="true">
+        <span class="pod"><i></i><i></i><i></i><i></i></span><span class="pod"><i></i><i></i><i></i><i></i></span><span class="pod"><i></i><i></i><i></i><i></i></span><span class="pod"><i></i><i></i><i></i><i></i></span><span class="pod"><i></i><i></i><i></i><i></i></span>
       </div>
+
+      <div class="hero-content">
+        <p class="hero-tag"><span class="chip-red">Driver profile</span><span class="status-text mono">Lights out and away we go</span></p>
+        <h1 id="hero-title"><span class="first">Darsh</span><span class="last">Singhvi</span></h1>
+        <p class="hero-team"><i class="team-bar" aria-hidden="true"></i><span>Carnegie Mellon University</span><span class="sep">/</span><span>Mathematical Sciences</span><span class="sep">/</span><span>Class of 2030</span></p>
+        <p class="hero-subtitle">I build systematic trading strategies, options hedging bots and the forecasts behind them. When I’m not in a market, I’m watching one on track.</p>
+        <div class="hero-links">
+          <a class="button" href="?lap=1" data-drive><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="2"/><path d="M12 14v7M10 12H3.5M14 12h6.5"/></svg><span>Drive a lap</span></a>
+          <a class="button button-ghost" href="assets/Darsh_Singhvi_Resume.pdf" target="_blank" rel="noreferrer"><span>Resume</span></a>
+        </div>
+      </div>
+
+      <p class="hero-drag mono" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 0 1 15.5-6.2M21 12a9 9 0 0 1-15.5 6.2"/><path d="M18.5 2.5v3.3h-3.3M5.5 21.5v-3.3h3.3"/></svg>Drag to spin the car</p>
+
+      <dl class="stats" aria-label="Career statistics">
+        <div><dt>Wins</dt><dd data-count="5">5</dd></div>
+        <div><dt>Podiums</dt><dd data-count="7">7</dd></div>
+        <div><dt>Championships</dt><dd data-count="1">1</dd></div>
+        <div><dt>Stints</dt><dd data-count="10">10</dd></div>
+        <div><dt>Highest finish</dt><dd>P1 <small>×5</small></dd></div>
+      </dl>
     </section>
 
-    <!-- S1: Education -->
-    <section class="panel" id="education" data-sector="1" data-label="Education" aria-labelledby="education-title">
-      <div class="panel-inner">
-        <header class="panel-head">
-          <p class="mono sector-tag"><b data-s="1">S1</b>On the grid</p>
-          <h2 id="education-title">Education</h2>
-          <p>Mathematics gives me the tools. Markets give me the questions. I like the space where the two meet.</p>
+    <!-- 01 Education: the starting grid -->
+    <section class="sec" id="education" data-i="1" aria-labelledby="education-title">
+      <div class="sec-inner">
+        <header class="sec-head">
+          <p class="kicker"><span class="kick-num" style="--c: var(--red)">01</span>Starting grid</p>
+          <h2 id="education-title" class="wipe">Education</h2>
+          <p class="lede">Mathematics gives me the tools. Markets give me the questions. I like the space where the two meet.</p>
         </header>
         <div class="grid-slots">
           <article class="slot">
-            <span class="slot-pos mono">P1</span>
-            <h3>Carnegie Mellon University</h3>
-            <p class="slot-sub">B.S. in Mathematical Sciences (intended)</p>
-            <p class="slot-meta mono">Pittsburgh, PA · Expected May 2030</p>
-            <dl><dt>Coursework</dt><dd>Concepts of Mathematics, Matrices and Linear Transformations</dd><dt>Activities</dt><dd>CMU Quant Club, CMU Math Club, Poker Club, Scottie Ventures</dd></dl>
+            <div class="slot-bar"><span class="slot-pos">P1</span><span class="slot-tag mono">Pole position</span><span class="slot-date mono">Expected May 2030</span></div>
+            <div class="slot-body">
+              <h3>Carnegie Mellon University</h3>
+              <p class="slot-sub">B.S. in Mathematical Sciences (intended) · Pittsburgh, PA</p>
+              <dl><dt>Coursework</dt><dd>Concepts of Mathematics, Matrices and Linear Transformations</dd><dt>Activities</dt><dd>CMU Quant Club, CMU Math Club, Poker Club, Scottie Ventures</dd></dl>
+            </div>
           </article>
           <article class="slot slot-p2">
-            <span class="slot-pos mono">P2</span>
-            <h3>Garnet Valley High School</h3>
-            <p class="slot-sub">Valedictorian · 4.30 weighted, 4.00 unweighted</p>
-            <p class="slot-meta mono">Garnet Valley, PA · June 2026</p>
-            <dl><dt>Coursework</dt><dd>Multivariable Calculus, Calculus II, AP Statistics, AP Computer Science A, AP Microeconomics, AP Macroeconomics</dd><dt>Activities</dt><dd>FBLA, Science Olympiad, National Honor Society, Finance Club, Bring a Smile Club, Marching Band, Varsity Ultimate Frisbee</dd></dl>
+            <div class="slot-bar"><span class="slot-pos">P2</span><span class="slot-tag mono">Valedictorian</span><span class="slot-date mono">June 2026</span></div>
+            <div class="slot-body">
+              <h3>Garnet Valley High School</h3>
+              <p class="slot-sub">GPA 4.30 weighted, 4.00 unweighted · Garnet Valley, PA</p>
+              <dl><dt>Coursework</dt><dd>Multivariable Calculus, Calculus II, AP Statistics, AP Computer Science A, AP Microeconomics, AP Macroeconomics</dd><dt>Activities</dt><dd>FBLA, Science Olympiad, National Honor Society, Finance Club, Bring a Smile Club, Marching Band, Varsity Ultimate Frisbee</dd></dl>
+            </div>
           </article>
         </div>
       </div>
     </section>
 
-    <!-- S2: Experience as a timing sheet, grouped by tyre compound -->
-    <section class="panel" id="experience" data-sector="2" data-label="Experience" aria-labelledby="experience-title">
-      <div class="panel-inner">
-        <header class="panel-head panel-head-wide">
+    <!-- 02 Experience: race classification -->
+    <section class="sec sec-alt" id="experience" data-i="2" aria-labelledby="experience-title">
+      <div class="sec-inner">
+        <header class="sec-head sec-head-row">
           <div>
-            <p class="mono sector-tag"><b data-s="2">S2</b>Stints</p>
-            <h2 id="experience-title">Experience</h2>
+            <p class="kicker"><span class="kick-num" style="--c: var(--blue)">02</span>Classification</p>
+            <h2 id="experience-title" class="wipe">Experience</h2>
           </div>
-          <ul class="compounds mono" aria-label="Tyre key">
-            <li><i class="tyre tyre-s">S</i>Trading and quant research</li>
-            <li><i class="tyre tyre-m">M</i>Research and analysis</li>
-            <li><i class="tyre tyre-h">H</i>Leadership</li>
-          </ul>
+          <div class="head-tools">
+            <ul class="compounds mono" aria-label="Tyre key">
+              <li><i class="tyre tyre-s">S</i>Trading</li>
+              <li><i class="tyre tyre-m">M</i>Research</li>
+              <li><i class="tyre tyre-h">H</i>Leadership</li>
+            </ul>
+            <button class="expand-all mono" type="button" aria-pressed="false">Open all</button>
+          </div>
         </header>
 
-        <div class="sheet">
-          <p class="sheet-group mono"><i class="tyre tyre-s">S</i>Soft compound · Trading and quant research</p>
+        <div class="results">
+          <div class="results-head mono" aria-hidden="true"><span>Pos</span><span>Stint</span><span>Tyre</span><span>Result</span><span>Date</span><span></span></div>
 
-          <article class="stint">
-            <span class="stint-num mono">01</span>
-            <div class="stint-body">
-              <h3>Burd Capital</h3>
-              <p class="stint-role">Co-founder · Systematic event-contract fund on Kalshi and Polymarket</p>
-              <ul>
-                <li>Co-founded a systematic fund trading weather event contracts, now expanding into Bitcoin 15-minute and sports markets.</li>
-                <li>Built a 10-model calibrated weather ensemble whose live forecasts beat Kalshi prices on 798 settled station reports.</li>
-                <li>Backtested 16,000+ resolved events; the top strategy returned +4.2% out of sample, and quarter-Kelly sizing halved max drawdown.</li>
-                <li>Runs paper-trading bots on both venues with hard risk limits, queue-aware maker fill simulation and ~1s repricing on new weather reports.</li>
-              </ul>
-            </div>
-            <div class="stint-side">
-              <p class="stint-date mono">Nov 2026 – Present</p>
-              <p class="stint-figure">0.191<small>vs 0.228</small></p>
-              <p class="stint-caption mono">Log loss vs Kalshi prices</p>
-            </div>
+          <article class="res open">
+            <button class="res-row" type="button" aria-expanded="true">
+              <span class="res-pos">1</span><i class="res-bar" style="--c: #ff3030"></i>
+              <span class="res-name"><b>Burd Capital</b><small>Co-founder · Systematic event-contract fund</small></span>
+              <i class="tyre tyre-s" aria-label="Soft">S</i>
+              <span class="res-result"><b>0.191</b><small>Log loss vs Kalshi’s 0.228</small></span>
+              <span class="res-date mono">Nov 2026 – Now</span>
+              <span class="res-chev" aria-hidden="true"></span>
+            </button>
+            <div class="res-more"><div><ul>
+              <li>Co-founded a systematic fund trading weather event contracts on Kalshi and Polymarket, now expanding into Bitcoin 15-minute and sports markets.</li>
+              <li>Built a 10-model calibrated weather ensemble whose live forecasts beat Kalshi prices on 798 settled station reports (log loss 0.191 vs 0.228).</li>
+              <li>Backtested 16,000+ resolved events; the top strategy returned +4.2% out of sample, and quarter-Kelly sizing halved max drawdown (5.6% vs 12.4%).</li>
+              <li>Runs paper-trading bots on both venues with hard risk limits, queue-aware maker fill simulation and ~1s repricing on new weather reports.</li>
+            </ul></div></div>
           </article>
 
-          <article class="stint">
-            <span class="stint-num mono">02</span>
-            <div class="stint-body">
-              <h3>BSCF x Barclays Hedging Competition</h3>
-              <p class="stint-role">Options hedging bot · 3rd of 16 in hedging, 4th of 16 overall</p>
-              <ul>
-                <li>Held a $990,000 account to $273 of average daily movement, 96% less than a shares-only hedge on the worst day (Oct 22, SPCX −9.1%).</li>
-                <li>Chose Day 0 matching option hedges across 175 scenarios, cutting SPY gamma from 62.9 to 0.3, then rebalanced delta daily with shares.</li>
-                <li>Co-built the bot with 2 teammates for a 10-day IBKR paper contest, running daily on a cloud server through the API.</li>
-              </ul>
-            </div>
-            <div class="stint-side">
-              <p class="stint-date mono">Oct – Nov 2026</p>
-              <p class="stint-figure">−96%</p>
-              <p class="stint-caption mono">Worst-day move vs shares-only hedge</p>
-            </div>
+          <article class="res open">
+            <button class="res-row" type="button" aria-expanded="true">
+              <span class="res-pos">2</span><i class="res-bar" style="--c: #ff3030"></i>
+              <span class="res-name"><b>BSCF x Barclays Hedging Competition</b><small>Options hedging bot · 3rd of 16 hedging, 4th overall</small></span>
+              <i class="tyre tyre-s" aria-label="Soft">S</i>
+              <span class="res-result"><b>−96%</b><small>Worst-day move vs shares-only hedge</small></span>
+              <span class="res-date mono">Oct – Nov 2026</span>
+              <span class="res-chev" aria-hidden="true"></span>
+            </button>
+            <div class="res-more"><div><ul>
+              <li>Held a $990,000 account to $273 of average daily movement, 96% less than a shares-only hedge on the worst day (Oct 22, SPCX −9.1%).</li>
+              <li>Chose Day 0 matching option hedges across 175 scenarios, cutting SPY gamma from 62.9 to 0.3, then rebalanced delta daily with shares.</li>
+              <li>Co-built the bot with 2 teammates for a 10-day IBKR paper contest, running daily on a cloud server through the API.</li>
+            </ul></div></div>
           </article>
 
-          <article class="stint">
-            <span class="stint-num mono">03</span>
-            <div class="stint-body">
-              <h3>Open Quant Sprint 01</h3>
-              <p class="stint-role">Quant crypto researcher · Pairs trading on Binance perpetuals</p>
-              <ul>
-                <li>Independently replicated a pairs-trading track on 20 Binance USD-M perpetual futures (1h bars) in a public, audited backtesting harness.</li>
-                <li>Implemented a Kalman-filter dynamic hedge ratio (Joseph-form covariance update) and an Engle-Granger cointegration test from the spec.</li>
-                <li>Wrote 18 pytest tests checking my implementation against the merged reference code, covering missing data, look-ahead and edge cases.</li>
-              </ul>
-            </div>
-            <div class="stint-side">
-              <p class="stint-date mono">Nov 2026 – Present</p>
-              <p class="stint-figure">18</p>
-              <p class="stint-caption mono">Tests against the reference code</p>
-            </div>
+          <article class="res">
+            <button class="res-row" type="button" aria-expanded="false">
+              <span class="res-pos">3</span><i class="res-bar" style="--c: #ff3030"></i>
+              <span class="res-name"><b>Open Quant Sprint 01</b><small>Quant crypto researcher · Binance perpetuals</small></span>
+              <i class="tyre tyre-s" aria-label="Soft">S</i>
+              <span class="res-result"><b>18</b><small>Tests against the reference code</small></span>
+              <span class="res-date mono">Nov 2026 – Now</span>
+              <span class="res-chev" aria-hidden="true"></span>
+            </button>
+            <div class="res-more"><div><ul>
+              <li>Independently replicated a pairs-trading track on 20 Binance USD-M perpetual futures (1h bars) in a public, audited backtesting harness.</li>
+              <li>Implemented a Kalman-filter dynamic hedge ratio (Joseph-form covariance update) and an Engle-Granger cointegration test from the spec.</li>
+              <li>Wrote 18 pytest tests checking my implementation against the merged reference code, covering missing data, look-ahead and edge cases.</li>
+            </ul></div></div>
           </article>
 
-          <article class="stint">
-            <span class="stint-num mono">04</span>
-            <div class="stint-body">
-              <h3>MSCF x CMU Trading Competition</h3>
-              <p class="stint-role">Volatility and ETF arbitrage bots · Rotman Interactive Trader</p>
-              <ul>
-                <li>Built an options bot that solved implied volatility on 10 European options with Black-Scholes and traded the mispricings with delta hedging.</li>
-                <li>Built an ETF arbitrage and market-making bot that priced tender offers against basket value, profitable across all 31 practice heats.</li>
-                <li>Replayed 100+ recorded heats to compare every strategy variant. Won Most Active Trader (1st of 170+) and the Largest Comeback award live.</li>
-              </ul>
-            </div>
-            <div class="stint-side">
-              <p class="stint-date mono">Sep 2026</p>
-              <p class="stint-figure">$125K</p>
-              <p class="stint-caption mono">Median profit per practice heat</p>
-            </div>
+          <article class="res">
+            <button class="res-row" type="button" aria-expanded="false">
+              <span class="res-pos">4</span><i class="res-bar" style="--c: #ff3030"></i>
+              <span class="res-name"><b>MSCF x CMU Trading Competition</b><small>Volatility and ETF arbitrage bots · Rotman</small></span>
+              <i class="tyre tyre-s" aria-label="Soft">S</i>
+              <span class="res-result fastest"><b>$125K</b><small>Median profit per practice heat</small></span>
+              <span class="res-date mono">Sep 2026</span>
+              <span class="res-chev" aria-hidden="true"></span>
+            </button>
+            <div class="res-more"><div><ul>
+              <li>Built an options bot that solved implied volatility on 10 European options with Black-Scholes and traded the mispricings with delta hedging.</li>
+              <li>Built an ETF arbitrage and market-making bot that priced tender offers against basket value, profitable across all 31 practice heats.</li>
+              <li>Replayed 100+ recorded heats to compare every strategy variant. Won Most Active Trader (1st of 170+) and the Largest Comeback award trading live.</li>
+            </ul></div></div>
           </article>
 
-          <article class="stint">
-            <span class="stint-num mono">05</span>
-            <div class="stint-body">
-              <h3>Introductory Finance Society</h3>
-              <p class="stint-role">Trade pitch · Pittsburgh, PA</p>
-              <ul>
-                <li>Won 1st place pitching a long Mosaic (MOS) / short CF Industries (CF) relative-value pair trade in the fertilizer sector.</li>
-                <li>Proposed a June 2027 MOS $20/$27.50 bull call debit spread and a CF $130/$150 bear call credit spread to cap downside on both legs.</li>
-                <li>Stress-tested it with Black-Scholes pricing, dollar-delta hedging, 400,000 Monte Carlo simulations and half-Kelly sizing.</li>
-              </ul>
-            </div>
-            <div class="stint-side">
-              <p class="stint-date mono">Oct 2026</p>
-              <p class="stint-figure">P1</p>
-              <p class="stint-caption mono">1st place trade pitch</p>
-            </div>
+          <article class="res">
+            <button class="res-row" type="button" aria-expanded="false">
+              <span class="res-pos">5</span><i class="res-bar" style="--c: #ff3030"></i>
+              <span class="res-name"><b>Introductory Finance Society</b><small>Trade pitch · Pittsburgh, PA</small></span>
+              <i class="tyre tyre-s" aria-label="Soft">S</i>
+              <span class="res-result fastest"><b>P1</b><small>1st place, long MOS / short CF</small></span>
+              <span class="res-date mono">Oct 2026</span>
+              <span class="res-chev" aria-hidden="true"></span>
+            </button>
+            <div class="res-more"><div><ul>
+              <li>Won 1st place pitching a long Mosaic (MOS) / short CF Industries (CF) relative-value pair trade in the fertilizer sector.</li>
+              <li>Proposed a June 2027 MOS $20/$27.50 bull call debit spread and a CF $130/$150 bear call credit spread to cap downside on both legs.</li>
+              <li>Stress-tested it with Black-Scholes pricing, dollar-delta hedging, 400,000 Monte Carlo simulations and half-Kelly sizing.</li>
+            </ul></div></div>
           </article>
 
-          <article class="stint">
-            <span class="stint-num mono">06</span>
-            <div class="stint-body">
-              <h3>Susquehanna International Group</h3>
-              <p class="stint-role">Quantitative Trading Discovery Program · Bala Cynwyd, PA</p>
-              <ul>
-                <li>Selected for SIG’s first-year program on trading, probability, quantitative analysis and market structure.</li>
-                <li>Applied expected value and decision frameworks to probability problem sets modeled on market makers’ daily trade-offs.</li>
-                <li>Studied execution, pricing and market structure across 3 market-making themes in workshops alongside SIG traders.</li>
-              </ul>
-            </div>
-            <div class="stint-side">
-              <p class="stint-date mono">2026</p>
-              <p class="stint-figure">Selected</p>
-              <p class="stint-caption mono">First-year cohort</p>
-            </div>
+          <article class="res">
+            <button class="res-row" type="button" aria-expanded="false">
+              <span class="res-pos">6</span><i class="res-bar" style="--c: #ff3030"></i>
+              <span class="res-name"><b>Susquehanna International Group</b><small>Quantitative Trading Discovery Program · Bala Cynwyd, PA</small></span>
+              <i class="tyre tyre-s" aria-label="Soft">S</i>
+              <span class="res-result"><b>SEL</b><small>Selected, first-year cohort</small></span>
+              <span class="res-date mono">2026</span>
+              <span class="res-chev" aria-hidden="true"></span>
+            </button>
+            <div class="res-more"><div><ul>
+              <li>Selected for SIG’s first-year program on trading, probability, quantitative analysis and market structure.</li>
+              <li>Applied expected value and decision frameworks to probability problem sets modeled on market makers’ daily trade-offs.</li>
+              <li>Studied execution, pricing and market structure across 3 market-making themes in workshops alongside SIG traders.</li>
+            </ul></div></div>
           </article>
 
-          <p class="sheet-group mono"><i class="tyre tyre-m">M</i>Medium compound · Research and analysis</p>
-
-          <article class="stint">
-            <span class="stint-num mono">07</span>
-            <div class="stint-body">
-              <h3>AI and Machine Learning Research</h3>
-              <p class="stint-role">Lead researcher, three-person team · Advised by a Northeastern University professor</p>
-              <ul>
-                <li>Benchmarked FinBERT, FinGPT, GPT, RoBERTa and LLaMA on financial text and its sentiment labels.</li>
-                <li>Designed a workflow comparing model outputs across non-macro market data, financial text and predictions to locate each model’s edge.</li>
-                <li>Directed the team, prepared an MSAST 2025 submission and wrote the final report for faculty review.</li>
-              </ul>
-            </div>
-            <div class="stint-side">
-              <p class="stint-date mono">2024 – 2025</p>
-              <p class="stint-figure">5</p>
-              <p class="stint-caption mono">Language models benchmarked</p>
-            </div>
+          <article class="res">
+            <button class="res-row" type="button" aria-expanded="false">
+              <span class="res-pos">7</span><i class="res-bar" style="--c: #ffd400"></i>
+              <span class="res-name"><b>AI and Machine Learning Research</b><small>Lead researcher · Northeastern University</small></span>
+              <i class="tyre tyre-m" aria-label="Medium">M</i>
+              <span class="res-result"><b>5</b><small>Language models benchmarked</small></span>
+              <span class="res-date mono">2024 – 2025</span>
+              <span class="res-chev" aria-hidden="true"></span>
+            </button>
+            <div class="res-more"><div><ul>
+              <li>Benchmarked FinBERT, FinGPT, GPT, RoBERTa and LLaMA on financial text and its sentiment labels, advised by a Northeastern professor.</li>
+              <li>Designed a workflow comparing model outputs across non-macro market data, financial text and predictions to locate each model’s edge.</li>
+              <li>Directed a three-person team, prepared an MSAST 2025 submission and wrote the final report for faculty review.</li>
+            </ul></div></div>
           </article>
 
-          <article class="stint">
-            <span class="stint-num mono">08</span>
-            <div class="stint-body">
-              <h3>Baymont by Wyndham</h3>
-              <p class="stint-role">Finance and operations intern · Milesburg, PA</p>
-              <ul>
-                <li>Built dynamic pricing models from seasonal demand, competitor rate positioning and booking patterns.</li>
-                <li>Guided room-level pricing across all room types, contributing to a 9.3% increase in total room revenue.</li>
-                <li>Prepared ROI analyses supporting $520,000 in renovation and investment decisions.</li>
-              </ul>
-            </div>
-            <div class="stint-side">
-              <p class="stint-date mono">2024 – 2025</p>
-              <p class="stint-figure">+9.3%</p>
-              <p class="stint-caption mono">Total room revenue</p>
-            </div>
+          <article class="res">
+            <button class="res-row" type="button" aria-expanded="false">
+              <span class="res-pos">8</span><i class="res-bar" style="--c: #ffd400"></i>
+              <span class="res-name"><b>Baymont by Wyndham</b><small>Finance and operations intern · Milesburg, PA</small></span>
+              <i class="tyre tyre-m" aria-label="Medium">M</i>
+              <span class="res-result"><b>+9.3%</b><small>Total room revenue</small></span>
+              <span class="res-date mono">2024 – 2025</span>
+              <span class="res-chev" aria-hidden="true"></span>
+            </button>
+            <div class="res-more"><div><ul>
+              <li>Built dynamic pricing models from seasonal demand, competitor rate positioning and booking patterns.</li>
+              <li>Guided room-level pricing across all room types, contributing to a 9.3% increase in total room revenue.</li>
+              <li>Prepared ROI analyses supporting $520,000 in renovation and investment decisions.</li>
+            </ul></div></div>
           </article>
 
-          <p class="sheet-group mono"><i class="tyre tyre-h">H</i>Hard compound · Leadership</p>
-
-          <article class="stint">
-            <span class="stint-num mono">09</span>
-            <div class="stint-body">
-              <h3>Future Business Leaders of America</h3>
-              <p class="stint-role">Region president</p>
-              <ul>
-                <li>Direct a region of 15+ schools and 1,000+ members across programming, competitive events and chapter support all year.</li>
-                <li>Organized a regional conference for 700+ student attendees: event schedule, competition logistics and volunteers.</li>
-                <li>Raised $2,000+ in sponsorships from local businesses for conference programming, materials and awards.</li>
-              </ul>
-            </div>
-            <div class="stint-side">
-              <p class="stint-date mono">2022 – Present</p>
-              <p class="stint-figure">1,000+</p>
-              <p class="stint-caption mono">Members across 15+ schools</p>
-            </div>
+          <article class="res">
+            <button class="res-row" type="button" aria-expanded="false">
+              <span class="res-pos">9</span><i class="res-bar" style="--c: #f0f0f0"></i>
+              <span class="res-name"><b>Future Business Leaders of America</b><small>Region president</small></span>
+              <i class="tyre tyre-h" aria-label="Hard">H</i>
+              <span class="res-result"><b>1,000+</b><small>Members across 15+ schools</small></span>
+              <span class="res-date mono">2022 – Now</span>
+              <span class="res-chev" aria-hidden="true"></span>
+            </button>
+            <div class="res-more"><div><ul>
+              <li>Direct a region of 15+ schools and 1,000+ members across programming, competitive events and chapter support all year.</li>
+              <li>Organized a regional conference for 700+ student attendees: event schedule, competition logistics and volunteers.</li>
+              <li>Raised $2,000+ in sponsorships from local businesses for conference programming, materials and awards.</li>
+            </ul></div></div>
           </article>
 
-          <article class="stint">
-            <span class="stint-num mono">10</span>
-            <div class="stint-body">
-              <h3>Catalyst Business Advising Service</h3>
-              <p class="stint-role">Founder and president · Philadelphia, PA</p>
-              <ul>
-                <li>Founded and manage a 40+ member team providing pro bono financial modeling and pitch-deck consulting to early-stage founders.</li>
-                <li>Supported 15+ businesses across 4 countries with market research, financial analysis and strategic recommendations.</li>
-                <li>Recruit and train student consultants in financial modeling and pitch-deck design, then match them to new clients.</li>
-              </ul>
-            </div>
-            <div class="stint-side">
-              <p class="stint-date mono">2023 – Present</p>
-              <p class="stint-figure">15+</p>
-              <p class="stint-caption mono">Businesses in 4 countries</p>
-            </div>
+          <article class="res">
+            <button class="res-row" type="button" aria-expanded="false">
+              <span class="res-pos">10</span><i class="res-bar" style="--c: #f0f0f0"></i>
+              <span class="res-name"><b>Catalyst Business Advising Service</b><small>Founder and president · Philadelphia, PA</small></span>
+              <i class="tyre tyre-h" aria-label="Hard">H</i>
+              <span class="res-result"><b>15+</b><small>Businesses in 4 countries</small></span>
+              <span class="res-date mono">2023 – Now</span>
+              <span class="res-chev" aria-hidden="true"></span>
+            </button>
+            <div class="res-more"><div><ul>
+              <li>Founded and manage a 40+ member team providing pro bono financial modeling and pitch-deck consulting to early-stage founders.</li>
+              <li>Supported 15+ businesses across 4 countries with market research, financial analysis and strategic recommendations.</li>
+              <li>Recruit and train student consultants in financial modeling and pitch-deck design, then match them to new clients.</li>
+            </ul></div></div>
           </article>
         </div>
+        <p class="results-note mono"><span class="dot-purple"></span>Purple result: a win</p>
       </div>
     </section>
 
-    <!-- S3: Awards on the podium -->
-    <section class="panel" id="awards" data-sector="3" data-label="Awards" aria-labelledby="awards-title">
-      <div class="panel-inner podium-layout">
-        <div class="podium-side">
-          <header class="panel-head">
-            <p class="mono sector-tag"><b data-s="3">S3</b>Podiums</p>
-            <h2 id="awards-title">Awards</h2>
-            <p>Purple is the fastest sector on a timing screen. These are mine.</p>
-          </header>
-          <p class="mono classified-title">Also classified</p>
-          <ol class="tower">
-            <li><span class="t-pos mono">4</span><span class="t-name"><b>BSCF x Barclays Hedging</b><small>3rd of 16 in hedging, 4th of 16 overall</small></span><span class="t-gap mono">3rd / 16</span></li>
-            <li><span class="t-pos mono">5</span><span class="t-name"><b>IFS Trade Pitch</b><small>Long MOS / short CF, October 2026</small></span><span class="t-gap mono purple">1st</span></li>
-            <li><span class="t-pos mono">6</span><span class="t-name"><b>Varsity Ultimate Frisbee</b><small>Best Defensive Player · 13 points, 24 assists, 3x Man of the Match</small></span><span class="t-gap mono">1 / 60</span></li>
-          </ol>
-        </div>
-        <div class="podium" role="list">
-          <div class="step step-2" role="listitem">
-            <div class="step-card"><span class="t-gap mono purple">1st / 170+</span><h3>CMU MSCF Trading</h3><p>Most Active Trader and Largest Comeback</p></div>
-            <div class="step-block"><span>2</span></div>
+    <!-- 03 Awards: the podium -->
+    <section class="sec" id="awards" data-i="3" aria-labelledby="awards-title">
+      <div class="sec-inner">
+        <header class="sec-head">
+          <p class="kicker"><span class="kick-num" style="--c: var(--yellow)">03</span>Podium</p>
+          <h2 id="awards-title" class="wipe">Awards</h2>
+          <p class="lede">Purple is the fastest sector on a timing screen. These are mine.</p>
+        </header>
+        <div class="podium-layout">
+          <div class="podium" role="list">
+            <div class="step step-2" role="listitem">
+              <div class="plate"><span class="plate-pos">2</span><div><h3>CMU MSCF Trading</h3><p>Most Active Trader and Largest Comeback</p></div><span class="plate-gap purple">1st / 170+</span></div>
+              <div class="step-block"><span>2</span></div>
+            </div>
+            <div class="step step-1" role="listitem">
+              <div class="plate"><span class="plate-pos">1</span><div><h3>FBLA National Champion</h3><p>Financial Statement Analysis, 2025 nationals, Anaheim</p></div><span class="plate-gap purple">1st / ~500</span></div>
+              <div class="step-block"><span>1</span></div>
+            </div>
+            <div class="step step-3" role="listitem">
+              <div class="plate"><span class="plate-pos">3</span><div><h3>Science Olympiad</h3><p>UPenn and Princeton Invitationals, PA States</p></div><span class="plate-gap">1st, 1st, 3rd</span></div>
+              <div class="step-block"><span>3</span></div>
+            </div>
           </div>
-          <div class="step step-1" role="listitem">
-            <div class="step-card"><span class="t-gap mono purple">1st / ~500</span><h3>FBLA National Champion</h3><p>Financial Statement Analysis, 2025 nationals in Anaheim</p></div>
-            <div class="step-block"><span>1</span></div>
-          </div>
-          <div class="step step-3" role="listitem">
-            <div class="step-card"><span class="t-gap mono">1st, 1st, 3rd</span><h3>Science Olympiad</h3><p>UPenn and Princeton Invitationals, PA States</p></div>
-            <div class="step-block"><span>3</span></div>
+          <div class="classified">
+            <p class="mono classified-title">Also classified</p>
+            <ol class="class-list">
+              <li><span class="cl-pos">4</span><i class="cl-bar"></i><span class="cl-name"><b>BSCF x Barclays Hedging</b><small>3rd of 16 in hedging, 4th of 16 overall</small></span><span class="cl-gap">3rd / 16</span></li>
+              <li><span class="cl-pos">5</span><i class="cl-bar"></i><span class="cl-name"><b>IFS Trade Pitch</b><small>Long MOS / short CF, October 2026</small></span><span class="cl-gap purple">1st</span></li>
+              <li><span class="cl-pos">6</span><i class="cl-bar"></i><span class="cl-name"><b>Varsity Ultimate Frisbee</b><small>Best Defensive Player · 13 points, 24 assists, 3x Man of the Match</small></span><span class="cl-gap">1 / 60</span></li>
+            </ol>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- Paddock: About -->
-    <section class="panel" id="about" data-sector="4" data-label="Paddock" aria-labelledby="about-title">
-      <div class="panel-inner paddock-layout">
-        <header class="panel-head">
-          <p class="mono sector-tag"><b>Pit</b>In the paddock</p>
-          <h2 id="about-title">About me</h2>
-          <p>I like problems with a little uncertainty in them. That shows up in how I work and in what I do away from a screen, from the poker table to race weekends.</p>
-          <p>I actively trade equities, options and Nasdaq-100 (MNQ) futures using Bloomberg, CapIQ and TradingView.</p>
+    <!-- 04 About: the car setup sheet -->
+    <section class="sec sec-alt" id="about" data-i="4" aria-labelledby="about-title">
+      <div class="sec-inner">
+        <header class="sec-head">
+          <p class="kicker"><span class="kick-num" style="--c: var(--silver)">04</span>In the paddock</p>
+          <h2 id="about-title" class="wipe">Car setup</h2>
+          <p class="lede">I like problems with a little uncertainty in them. That shows up in how I work and in what I do away from a screen, from the poker table to race weekends. I actively trade equities, options and Nasdaq-100 (MNQ) futures.</p>
         </header>
         <div class="setup">
-          <div class="setup-row">
-            <p class="mono setup-title">Programming</p>
+          <article class="setup-card">
+            <p class="setup-label mono"><span>01</span>Power unit</p>
+            <h3>Programming</h3>
             <ul class="chips"><li>Python</li><li>NumPy</li><li>pandas</li><li>scikit-learn</li><li>LightGBM</li><li>pytest</li><li>SQL</li><li>SQLite</li><li>C++</li><li>Java</li><li>JavaScript</li><li>Git</li></ul>
-          </div>
-          <div class="setup-row">
-            <p class="mono setup-title">Quant methods</p>
+          </article>
+          <article class="setup-card">
+            <p class="setup-label mono"><span>02</span>Aero package</p>
+            <h3>Quant methods</h3>
             <ul class="chips"><li>Probability calibration</li><li>Walk-forward backtesting</li><li>Bootstrap CIs</li><li>Kalman filters</li><li>Cointegration</li><li>Kelly sizing</li><li>Black-Scholes</li><li>Monte Carlo</li><li>Market making</li></ul>
-          </div>
-          <div class="setup-row">
-            <p class="mono setup-title">Trading tools</p>
+          </article>
+          <article class="setup-card">
+            <p class="setup-label mono"><span>03</span>Pit wall</p>
+            <h3>Trading tools</h3>
             <ul class="chips"><li>Bloomberg</li><li>CapIQ</li><li>TradingView</li><li>Interactive Brokers API</li><li>Excel</li></ul>
-          </div>
-          <div class="setup-row">
-            <p class="mono setup-title">Off the clock</p>
+          </article>
+          <article class="setup-card setup-driver">
+            <p class="setup-label mono"><span>04</span>Driver</p>
+            <h3>Off the clock</h3>
             <ul class="chips"><li class="chip-hot">Formula 1</li><li>Poker</li><li>NFL</li><li>Running</li><li>Ping pong</li><li>Tennis</li><li>Soccer</li></ul>
-          </div>
+          </article>
         </div>
       </div>
     </section>
 
-    <!-- Finish -->
-    <section class="finish" id="contact" aria-labelledby="contact-title">
-      <div class="chequer" aria-hidden="true"></div>
-      <div class="finish-inner">
-        <p class="mono sector-tag"><b>Finish</b>Contact</p>
-        <h2 id="contact-title">Box, box. Let’s talk</h2>
-        <p class="finish-sub">Have a good question, a trade idea or an F1 take? Send it my way.</p>
-        <a class="finish-email" href="mailto:contact.darshsinghvi@gmail.com">contact.darshsinghvi@gmail.com</a>
-        <div class="finish-footer mono"><span>© <span id="year"></span> Darsh Singhvi</span><a href="https://www.linkedin.com/in/darshsinghvi" target="_blank" rel="noreferrer">LinkedIn</a><a href="assets/Darsh_Singhvi_Resume.pdf" target="_blank" rel="noreferrer">Resume PDF</a></div>
+    <!-- 05 Contact: team radio -->
+    <section class="sec radio-sec" id="contact" data-i="5" aria-labelledby="contact-title">
+      <div class="sec-inner">
+        <div class="radio">
+          <div class="radio-head">
+            <i class="radio-bar" aria-hidden="true"></i>
+            <span class="radio-name"><small>Darsh</small><b>Singhvi</b></span>
+            <span class="radio-label mono">Team radio</span>
+            <span class="wave" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span>
+          </div>
+          <h2 id="contact-title" class="radio-quote">“Box, box. Let’s talk.”</h2>
+          <p class="radio-sub">Have a good question, a trade idea or an F1 take? Send it my way.</p>
+          <div class="radio-actions">
+            <a class="button" href="mailto:contact.darshsinghvi@gmail.com"><span>contact.darshsinghvi@gmail.com</span></a>
+            <a class="button button-ghost" href="https://www.linkedin.com/in/darshsinghvi" target="_blank" rel="noreferrer"><span>LinkedIn</span></a>
+          </div>
+        </div>
       </div>
+      <footer class="foot">
+        <div class="chequer" aria-hidden="true"></div>
+        <div class="foot-row mono"><span>© <span id="year"></span> Darsh Singhvi</span><a href="https://www.linkedin.com/in/darshsinghvi" target="_blank" rel="noreferrer">LinkedIn</a><a href="assets/Darsh_Singhvi_Resume.pdf" target="_blank" rel="noreferrer">Resume PDF</a><a href="?lap=1" data-drive>Drive a lap</a></div>
+      </footer>
     </section>
   </main>
 </body>

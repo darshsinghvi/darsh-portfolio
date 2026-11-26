@@ -1,9 +1,11 @@
 const body = document.body;
+const root = document.documentElement;
 const header = document.querySelector('.site-header');
 const menuButton = document.querySelector('.menu-button');
 const nav = document.querySelector('.site-nav');
 const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
+root.classList.add('js');
 document.querySelector('#year').textContent = new Date().getFullYear();
 
 /* ---------- Menu ---------- */
@@ -18,8 +20,8 @@ menuButton.addEventListener('click', () => {
 });
 nav.querySelectorAll('a').forEach((link) => link.addEventListener('click', closeMenu));
 
-/* ---------- Start lights ---------- */
-const pods = [...document.querySelectorAll('.pod')];
+/* ---------- Start lights: one column every 0.4s, then out after a random hold ---------- */
+const pods = [...document.querySelectorAll('.gantry .pod')];
 const statusText = document.querySelector('.status-text');
 let started = false;
 const timers = [];
@@ -32,8 +34,8 @@ function lightsOut() {
   statusText.textContent = 'Lights out and away we go';
   body.classList.remove('is-starting');
   body.classList.add('is-go');
-  document.querySelector('.c-line').style.strokeDashoffset = 0;
-  driveHeroLap();
+  window.dispatchEvent(new Event('lights:out'));
+  countStats();
 }
 
 function startLights() {
@@ -43,11 +45,27 @@ function startLights() {
     timers.push(setTimeout(() => {
       pod.classList.add('on');
       statusText.textContent = `Lights ${i + 1} / 5`;
-    }, 350 + i * 400));
+    }, 500 + i * 400));
   });
-  // Like the real start, the hold before lights out is random so nobody can anticipate it
-  timers.push(setTimeout(lightsOut, 350 + 4 * 400 + 500 + Math.random() * 1000));
+  timers.push(setTimeout(lightsOut, 500 + 4 * 400 + 500 + Math.random() * 1000));
   ['wheel', 'touchstart', 'keydown'].forEach((type) => window.addEventListener(type, lightsOut, { once: true, passive: true }));
+}
+
+/* ---------- Stats count up once the lights go out ---------- */
+function countStats() {
+  document.querySelectorAll('.stats dd[data-count]').forEach((dd, i) => {
+    const target = Number(dd.dataset.count);
+    if (reducedMotion) { dd.textContent = target; return; }
+    const t0 = performance.now() + 500 + i * 90;
+    const dur = 900;
+    dd.textContent = '0';
+    const step = (now) => {
+      const t = Math.min(1, Math.max(0, (now - t0) / dur));
+      dd.textContent = Math.round(target * (1 - Math.pow(1 - t, 3)));
+      if (t < 1) requestAnimationFrame(step);
+    };
+    requestAnimationFrame(step);
+  });
 }
 
 /* ---------- Drive a lap: a 3D lap of Silverstone that opens over the page on request ---------- */
@@ -59,257 +77,99 @@ function startIntro() {
   introRun += 1;
   introEl = introTemplate.cloneNode(true);
   document.body.prepend(introEl);
-  document.documentElement.classList.add('intro-on');
+  root.classList.add('intro-on');
+  window.dispatchEvent(new Event('lap:start'));
   const skipBtn = introEl.querySelector('.i-skip');
   skipBtn.addEventListener('click', endIntro);
   skipBtn.focus({ preventScroll: true });
   // A fresh module per run, so each lap starts from the grid
-  import(`./lap/intro.js?v=5&run=${introRun}`).catch(endIntro);
+  import(`./lap/intro.js?v=6&run=${introRun}`).catch(endIntro);
 }
 function endIntro() {
   if (!introEl) return;
   const el = introEl; introEl = null;
   window.dispatchEvent(new Event('lap:end'));
   el.classList.add('out');
-  setTimeout(() => { el.remove(); if (!introEl) document.documentElement.classList.remove('intro-on'); }, 700);
+  setTimeout(() => { el.remove(); if (!introEl) root.classList.remove('intro-on'); }, 700);
+  lightsOut();
 }
 window.addEventListener('lap:finish', endIntro);
 window.addEventListener('keydown', (e) => { if (e.key === 'Escape' && introEl) endIntro(); });
 document.querySelectorAll('[data-drive]').forEach((el) => el.addEventListener('click', (e) => { e.preventDefault(); closeMenu(); startIntro(); }));
 queueMicrotask(startLights);
-if (document.documentElement.classList.contains('intro-on')) startIntro();
+if (root.classList.contains('intro-on')) startIntro();
 
-/* ---------- Hero circuit ---------- */
-const circuitLine = document.querySelector('.c-line');
-// One copy of the Silverstone path in the markup; every other drawing reuses it
-document.querySelectorAll('[data-track]').forEach((p) => p.setAttribute('d', circuitLine.getAttribute('d')));
-const heroCar = document.querySelector('.c-car');
-const lapLabel = document.querySelector('.circuit-lap');
-const sectorPaths = [...document.querySelectorAll('.c-sector')];
-const heroLen = circuitLine.getTotalLength();
-// Three timing sectors, as on a real lap. The paddock (About) sits off the racing line
-const splits = [0, 0.33, 0.7, 1];
-
-circuitLine.style.strokeDasharray = heroLen;
-circuitLine.style.strokeDashoffset = body.classList.contains('is-go') ? 0 : heroLen;
-sectorPaths.forEach((p, i) => {
-  const a = splits[i] * heroLen;
-  const len = (splits[i + 1] - splits[i]) * heroLen;
-  p.style.strokeDasharray = `${len} ${heroLen}`;
-  p.style.strokeDashoffset = -a;
-});
-// 3D: extrude the track, add upright pins, tilt with the pointer
-const scene = document.querySelector('.circuit-scene');
-const trackD = circuitLine.getAttribute('d');
-const SVGNS = 'http://www.w3.org/2000/svg';
-const extrude = document.querySelector('.c-extrude');
-const VB = { x: 20, y: 30, w: 450, h: 258 };
-const LAYERS = 12;
-for (let i = -1; i < LAYERS; i++) {
-  const svg = document.createElementNS(SVGNS, 'svg');
-  svg.setAttribute('viewBox', `${VB.x} ${VB.y} ${VB.w} ${VB.h}`);
-  const p = document.createElementNS(SVGNS, 'path');
-  p.setAttribute('d', trackD);
-  if (i < 0) p.setAttribute('class', 'c-shadow');
-  else {
-    const t = i / (LAYERS - 1);
-    const c = Math.round(20 + t * 22);
-    p.style.stroke = `rgb(${c}, ${c + 1}, ${c + 5})`;
-    svg.style.transform = `translateZ(${(i * 16) / LAYERS}px)`;
-  }
-  svg.appendChild(p);
-  extrude.appendChild(svg);
+/* ---------- Classification rows open and close ---------- */
+const rows = [...document.querySelectorAll('.res')];
+const expandAll = document.querySelector('.expand-all');
+function setRow(res, open) {
+  res.classList.toggle('open', open);
+  res.querySelector('.res-row').setAttribute('aria-expanded', String(open));
 }
-
-const pinLayer = document.querySelector('.c-pins');
-function makePin(x, y, label, kind) {
-  const pin = document.createElement('div');
-  pin.className = `pin pin-${kind}`;
-  pin.innerHTML = `<div class="pin-body"><span class="pin-label">${label}</span><span class="pin-stem"></span></div>`;
-  placePin(pin, x, y);
-  pinLayer.appendChild(pin);
-  return pin;
+rows.forEach((res) => res.querySelector('.res-row').addEventListener('click', () => {
+  setRow(res, !res.classList.contains('open'));
+  syncExpandAll();
+}));
+function syncExpandAll() {
+  const all = rows.every((r) => r.classList.contains('open'));
+  expandAll.textContent = all ? 'Close all' : 'Open all';
+  expandAll.setAttribute('aria-pressed', String(all));
 }
-function placePin(pin, x, y) {
-  pin.style.left = `${((x - VB.x) / VB.w) * 100}%`;
-  pin.style.top = `${((y - VB.y) / VB.h) * 100}%`;
-}
-// Corner names stay hidden until you hover a pin
-const corners = [[0.042, 1, 'Abbey'], [0.2, 4, 'The Loop'], [0.365, 6, 'Brooklands'], [0.385, 7, 'Luffield'], [0.592, 9, 'Copse'], [0.67, 11, 'Becketts'], [0.852, 15, 'Stowe'], [0.945, 18, 'Club']];
-corners.forEach(([f, n, name]) => {
-  const pt = circuitLine.getPointAtLength(f * heroLen);
-  const pin = makePin(pt.x, pt.y, `T${n}`, 'turn');
-  const label = pin.querySelector('.pin-label');
-  label.innerHTML = `T${n}<span class="pin-name">${name}</span>`;
+expandAll.addEventListener('click', () => {
+  const open = !rows.every((r) => r.classList.contains('open'));
+  rows.forEach((r) => setRow(r, open));
+  syncExpandAll();
 });
 
-// Start/finish chequer and DRS zones, placed along the real lap
-const along = (f) => circuitLine.getPointAtLength(((f % 1) + 1) % 1 * heroLen);
-const heading = (f) => { const a = along(f - 0.002); const b = along(f + 0.002); return Math.atan2(b.y - a.y, b.x - a.x); };
-const sf = along(0);
-document.querySelector('.c-finish').setAttribute('transform', `translate(${sf.x} ${sf.y}) rotate(${(heading(0) * 180) / Math.PI}) translate(-6 -9)`);
-const drs = document.querySelector('.c-drs');
-const box = circuitLine.getBBox();
-const mid = { x: box.x + box.width / 2, y: box.y + box.height / 2 };
-[[0.245, 0.33], [0.745, 0.83]].forEach(([a, b]) => {
-  let d = '';
-  for (let f = a; f <= b + 1e-6; f += 0.005) {
-    const p = along(f); const h = heading(f);
-    let nx = -Math.sin(h); let ny = Math.cos(h);
-    if ((p.x + nx - mid.x) ** 2 + (p.y + ny - mid.y) ** 2 < (p.x - mid.x) ** 2 + (p.y - mid.y) ** 2) { nx = -nx; ny = -ny; }
-    d += `${d ? 'L' : 'M'}${(p.x + nx * 17).toFixed(1)} ${(p.y + ny * 17).toFixed(1)} `;
-  }
-  const path = document.createElementNS(SVGNS, 'path');
-  path.setAttribute('d', d);
-  path.setAttribute('class', 'c-drs-line');
-  drs.appendChild(path);
-});
-console.log('%cBox, box. You found the circuit: Silverstone, 5.891 km, 52 laps, home of the first F1 world championship race (1950).', 'color:#e8352a;font-weight:600');
-const carPin = makePin(circuitLine.getPointAtLength(0).x, circuitLine.getPointAtLength(0).y, 'DS', 'car');
-heroCar.setAttribute('cx', circuitLine.getPointAtLength(0).x); heroCar.setAttribute('cy', circuitLine.getPointAtLength(0).y);
-
-const circuitCard = document.querySelector('.circuit');
-if (!reducedMotion && window.matchMedia('(hover: hover)').matches) {
-  circuitCard.addEventListener('pointermove', (e) => {
-    if (!body.classList.contains('is-go')) return;
-    const r = circuitCard.getBoundingClientRect();
-    const nx = (e.clientX - r.left) / r.width - 0.5;
-    const ny = (e.clientY - r.top) / r.height - 0.5;
-    scene.classList.add('tracking');
-    scene.style.setProperty('--rx', `${52 - ny * 16}deg`);
-    scene.style.setProperty('--rz', `${-16 + nx * 24}deg`);
+/* ---------- Reveal: title wipes, podium rise, team radio ---------- */
+const reveal = new IntersectionObserver((entries) => {
+  entries.forEach((e) => {
+    if (e.target.classList.contains('radio')) { e.target.classList.toggle('live', e.isIntersecting); return; }
+    if (!e.isIntersecting) return;
+    // Titles are fully clipped before they wipe in, so their header is what gets watched
+    const wipe = e.target.querySelector('.wipe');
+    (wipe || e.target).classList.add('in');
+    reveal.unobserve(e.target);
   });
-  circuitCard.addEventListener('pointerleave', () => {
-    scene.style.removeProperty('--rx');
-    scene.style.removeProperty('--rz');
-  });
-}
+}, { threshold: 0.2 });
+document.querySelectorAll('.sec-head, .podium, .radio').forEach((el) => reveal.observe(el));
 
-// Sector boundary ticks
-const tickGroup = document.querySelector('.c-ticks');
-splits.slice(1, 3).forEach((f) => {
-  const l = f * heroLen;
-  const p0 = circuitLine.getPointAtLength(l - 1);
-  const p1 = circuitLine.getPointAtLength(l + 1);
-  const dx = p1.x - p0.x; const dy = p1.y - p0.y; const n = Math.hypot(dx, dy) || 1;
-  const nx = -dy / n * 12; const ny = dx / n * 12;
-  const pt = circuitLine.getPointAtLength(l);
-  const line = document.createElementNS('http://www.w3.org/2000/svg', 'line');
-  line.setAttribute('x1', pt.x - nx); line.setAttribute('y1', pt.y - ny);
-  line.setAttribute('x2', pt.x + nx); line.setAttribute('y2', pt.y + ny);
-  tickGroup.appendChild(line);
-});
-
-function lightSector(n) {
-  sectorPaths.forEach((p) => p.classList.toggle('lit', Number(p.dataset.s) === n));
-}
-
-let lapDone = false;
-function driveHeroLap() {
-  if (reducedMotion) { lapDone = true; lapLabel.textContent = 'Pick a sector'; return; }
-  const dur = 3600;
-  const t0 = performance.now();
-  const ease = (t) => (t < 0.5 ? 2 * t * t : 1 - Math.pow(-2 * t + 2, 2) / 2);
-  function step(now) {
-    const t = Math.min(1, (now - t0) / dur);
-    const f = ease(t);
-    const pt = circuitLine.getPointAtLength(f * heroLen);
-    heroCar.setAttribute('cx', pt.x); heroCar.setAttribute('cy', pt.y);
-    placePin(carPin, pt.x, pt.y);
-    const sec = splits.findIndex((x, i) => f >= x && f < splits[i + 1]) + 1;
-    lightSector(t < 1 ? sec : 0);
-    lapLabel.textContent = t < 1 ? `Sector ${sec}` : 'Pick a sector';
-    if (t < 1) requestAnimationFrame(step); else lapDone = true;
-  }
-  requestAnimationFrame(step);
-}
-
-document.querySelectorAll('.circuit-legend a').forEach((a) => {
-  const n = Number(a.dataset.s);
-  const on = () => { if (lapDone) { lightSector(n); lapLabel.textContent = `${a.querySelector('.mono').textContent} · ${a.childNodes[1].textContent.trim()}`; } };
-  const off = () => { if (lapDone) { lightSector(0); lapLabel.textContent = 'Pick a sector'; } };
-  a.addEventListener('mouseenter', on); a.addEventListener('focus', on);
-  a.addEventListener('mouseleave', off); a.addEventListener('blur', off);
-});
-
-/* ---------- Scroll: minimap lap, header state, active section ---------- */
-const sections = [...document.querySelectorAll('main > section')];
-const podium = document.querySelector('.podium');
+/* ---------- Scroll: header, timing tower, active section ---------- */
+const sections = [...document.querySelectorAll('main > section[data-i]')];
+const hero = document.querySelector('.hero');
+const tower = document.querySelector('.tower');
+const towerLinks = [...document.querySelectorAll('.tower-list a')];
+const towerN = document.querySelector('.tower-n');
+const towerProg = document.querySelector('.tower-prog');
+const towerTrack = document.querySelector('.tower-track i');
 const navLinks = [...document.querySelectorAll('.site-nav a[href^="#"]')];
-
-const minimap = document.querySelector('.minimap');
-const carPath = document.querySelector('.track-done');
-const car = document.querySelector('.track-car');
-const sectorLabel = document.querySelector('.minimap-label');
-const sectorNum = document.querySelector('.minimap-sector');
-const sectorBars = [...document.querySelectorAll('.sector-bars li')];
-const pathLength = carPath.getTotalLength();
-carPath.style.strokeDasharray = pathLength;
-
-let starts = [];
-let vh = window.innerHeight;
 let ticking = false;
-const clamp = (v, a, b) => Math.min(b, Math.max(a, v));
-
-function measure() {
-  vh = window.innerHeight;
-  starts = sections.map((s) => s.getBoundingClientRect().top + window.scrollY);
-}
 
 function frame() {
   ticking = false;
   const y = window.scrollY;
+  const vh = window.innerHeight;
   header.classList.toggle('scrolled', y > 12);
   if (y > 8) lightsOut();
 
-  // Minimap: one lap over the whole page
+  tower.classList.toggle('show', y > hero.offsetHeight * 0.6);
   const total = document.documentElement.scrollHeight - vh;
-  const lap = total > 0 ? clamp(y / total, 0, 1) : 0;
-  const pt = carPath.getPointAtLength(lap * pathLength);
-  car.setAttribute('cx', pt.x);
-  car.setAttribute('cy', pt.y);
-  carPath.style.strokeDashoffset = pathLength * (1 - lap);
-  minimap.classList.toggle('show', y > vh * 0.5);
+  const p = total > 0 ? Math.min(1, Math.max(0, y / total)) : 0;
+  towerProg.textContent = `${Math.round(p * 100)}%`;
+  towerTrack.style.transform = `scaleX(${p})`;
 
   let current = 0;
-  sections.forEach((s, i) => {
-    if (y + vh * 0.5 < starts[i]) return;
-    if (s.dataset.sector) current = Number(s.dataset.sector);
-    if (s.id === 'contact') current = 5;
-  });
-  sectorBars.forEach((b) => {
-    const n = Number(b.dataset.s);
-    b.classList.toggle('done', n < current);
-    b.classList.toggle('current', n === current);
-  });
-  if (current === 5) { sectorNum.textContent = 'Finish'; sectorLabel.textContent = 'Chequered flag'; }
-  else if (current === 4) { sectorNum.textContent = 'Pit'; sectorLabel.textContent = 'Paddock'; }
-  else if (current > 0) {
-    const s = sections.find((x) => x.dataset.sector === String(current));
-    sectorNum.textContent = `S${current}`;
-    sectorLabel.textContent = s.dataset.label;
-  } else { sectorNum.textContent = 'S0'; sectorLabel.textContent = 'Lights out'; }
-
-  const ids = { 1: 'education', 2: 'experience', 3: 'awards', 4: 'about' };
-  navLinks.forEach((a) => a.classList.toggle('active', a.getAttribute('href') === `#${ids[current]}`));
+  sections.forEach((s) => { if (s.getBoundingClientRect().top < vh * 0.45) current = Number(s.dataset.i); });
+  if (p > 0.995) current = 5;
+  towerN.textContent = Math.max(1, current);
+  towerLinks.forEach((a) => a.classList.toggle('active', Number(a.dataset.i) === current));
+  const id = current ? sections[current - 1].id : '';
+  navLinks.forEach((a) => a.classList.toggle('active', a.getAttribute('href') === `#${id}`));
 }
-
 function requestTick() {
   if (!ticking) { ticking = true; requestAnimationFrame(frame); }
 }
-
-// The podium rises once it is on screen
-new IntersectionObserver((entries, obs) => {
-  if (entries.some((e) => e.isIntersecting)) { podium.classList.add('in'); obs.disconnect(); }
-}, { threshold: 0.35 }).observe(podium);
-
-// Anchor links also count as the start signal
 document.querySelectorAll('a[href^="#"]').forEach((a) => a.addEventListener('click', lightsOut));
-
 window.addEventListener('scroll', requestTick, { passive: true });
-window.addEventListener('resize', () => { if (window.innerWidth > 760) closeMenu(); measure(); requestTick(); });
-
-measure();
+window.addEventListener('resize', () => { if (window.innerWidth > 760) closeMenu(); requestTick(); });
 frame();
-document.fonts?.ready.then(() => { measure(); requestTick(); });
-window.addEventListener('load', () => { measure(); requestTick(); });

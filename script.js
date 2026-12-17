@@ -54,6 +54,8 @@ const MILESTONES = [
   [2026.8, 'Oct 2026', 'BSCF x Barclays hedging, 3rd of 16'],
   [2026.86, 'Nov 2026', 'Co-founds Burd Capital'],
   [2026.88, 'Nov 2026', 'Open Quant Sprint 01 replication'],
+  [2026.93, 'Dec 2026', 'Alpha research intern, Vineyard Capital'],
+  [2026.95, 'Dec 2026', 'Grant-funded intern, FireWallet (YC F26)'],
 ];
 (function drawChart() {
   const svg = document.getElementById('gp');

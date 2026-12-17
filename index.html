@@ -10,7 +10,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600;700&family=Archivo:ital,wdth,wght@0,62..125,400..900;1,62..125,400..900&family=JetBrains+Mono:wght@400;500&display=swap">
-  <link rel="stylesheet" href="styles.css?v=term-1">
+  <link rel="stylesheet" href="styles.css?v=term-2">
   <link rel="stylesheet" href="lap/intro.css?v=4">
   <script type="importmap">{ "imports": { "three": "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js", "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/" } }</script>
   <script>
@@ -20,7 +20,7 @@
       if (q.has('lap')) { document.documentElement.classList.add('intro-on'); history.replaceState(null, '', location.pathname + location.hash); }
     })();
   </script>
-  <script src="script.js?v=term-1" defer></script>
+  <script src="script.js?v=term-2" defer></script>
 </head>
 <body>
   <div class="intro" id="intro" data-phase="grid" role="region" aria-label="Intro lap of Silverstone">
@@ -84,7 +84,9 @@
         <li><b>IFS</b> trade pitch <em class="up">1st</em></li>
         <li><b>GVHS</b> high school GPA <em>4.30</em> valedictorian</li>
         <li><b>BAYM</b> room revenue <em class="up">+9.3%</em></li>
-        <li><b>OQS1</b> tests passing <em class="up">18 / 18</em></li>
+        <li><b>OQS1</b> tests passing <em class="up">24 / 24</em></li>
+        <li><b>VYD</b> soccer leagues modeled <em>7</em></li>
+        <li><b>FIRE</b> YC F26 grant-funded router</li>
         <li><b>CBAS</b> businesses advised <em>15+</em> in 4 countries</li>
       </ul>
     </div>
@@ -106,7 +108,7 @@
           <div><dt>Wins</dt><dd class="up">5</dd></div>
           <div><dt>Podiums</dt><dd class="up">7</dd></div>
           <div><dt>Nat'l titles</dt><dd class="up">1</dd></div>
-          <div><dt>Positions</dt><dd>10</dd></div>
+          <div><dt>Positions</dt><dd>12</dd></div>
           <div><dt>Sector</dt><dd>Quant trading</dd></div>
           <div><dt>Location</dt><dd>Pittsburgh, PA</dd></div>
           <div><dt>Status</dt><dd class="up">Open to talk</dd></div>
@@ -123,8 +125,8 @@
     <section class="panel p-gp" aria-labelledby="gp-title">
       <header class="ph"><span class="ph-fn">GP</span><h2 class="ph-title" id="gp-title">Milestones, cumulative</h2><span class="ph-page">2022 – 2026</span></header>
       <figure class="gp">
-        <svg class="gp-svg" id="gp" viewBox="0 0 560 250" role="img" aria-label="Step chart of positions and awards added each year, from 1 in 2022 to 13 by late 2026"></svg>
-        <figcaption class="gp-cap"><span class="gp-last">Last <b id="gp-last">13</b></span><span id="gp-read">Hover the chart to read a milestone</span></figcaption>
+        <svg class="gp-svg" id="gp" viewBox="0 0 560 250" role="img" aria-label="Step chart of positions and awards added each year, from 1 in 2022 to 15 by late 2026"></svg>
+        <figcaption class="gp-cap"><span class="gp-last">Last <b id="gp-last">15</b></span><span id="gp-read">Hover the chart to read a milestone</span></figcaption>
       </figure>
     </section>
 
@@ -139,7 +141,7 @@
         <article class="row open" role="listitem">
           <button class="row-main" type="button" aria-expanded="true">
             <span class="c-n">1</span><span class="c-tk">BURD</span>
-            <span class="c-name"><b>Burd Capital</b><small>Co-founder · Systematic event-contract fund</small></span>
+            <span class="c-name"><b>Burd Capital</b><small>Co-founder · Systematic event-contract fund · Pittsburgh, PA</small></span>
             <span class="c-ty t-trd">TRD</span>
             <span class="c-fig up">0.191</span><span class="c-meas">Log loss vs Kalshi’s 0.228</span>
             <span class="c-date">Nov 2026 – Now</span>
@@ -152,9 +154,39 @@
           </ul></div></div>
         </article>
 
+        <article class="row" role="listitem">
+          <button class="row-main" type="button" aria-expanded="false">
+            <span class="c-n">2</span><span class="c-tk">VYD</span>
+            <span class="c-name"><b>Vineyard Capital</b><small>Alpha research intern · Remote</small></span>
+            <span class="c-ty t-rsh">RSH</span>
+            <span class="c-fig">7</span><span class="c-meas">Soccer leagues priced pregame</span>
+            <span class="c-date">Dec 2026 – Now</span>
+          </button>
+          <div class="row-more"><div><ul>
+            <li>Developing soccer pricing models for Kalshi markets targeting pregame edges in 7 leagues, including the EPL and MLS.</li>
+            <li>Benchmarked 5 soccer data feeds and 6 venues; Kalshi’s order book empties on goals and refills within 3–4 seconds.</li>
+            <li>Identified a pregame edge: DraftKings reprices every ~40 min vs. Pinnacle’s ~2.5 min in the final hour before kickoff.</li>
+          </ul></div></div>
+        </article>
+
+        <article class="row" role="listitem">
+          <button class="row-main" type="button" aria-expanded="false">
+            <span class="c-n">3</span><span class="c-tk">FIRE</span>
+            <span class="c-name"><b>FireWallet (YC F26)</b><small>Grant-funded intern · San Francisco, CA</small></span>
+            <span class="c-ty t-rsh">RSH</span>
+            <span class="c-fig">GRANT</span><span class="c-meas">Funded to build a payment router</span>
+            <span class="c-date">Dec 2026 – Now</span>
+          </button>
+          <div class="row-more"><div><ul>
+            <li>Awarded a multi-thousand-dollar grant to build a payment routing engine on FireWallet’s non-custodial stablecoin rails.</li>
+            <li>Building a model of fees, FX spreads and settlement times across chains and fiat ramps to route payments at least cost.</li>
+            <li>Designing a backtest on historical transfers to measure basis-point savings against FireWallet’s current default routing.</li>
+          </ul></div></div>
+        </article>
+
         <article class="row open" role="listitem">
           <button class="row-main" type="button" aria-expanded="true">
-            <span class="c-n">2</span><span class="c-tk">BSCF</span>
+            <span class="c-n">4</span><span class="c-tk">BSCF</span>
             <span class="c-name"><b>BSCF x Barclays Hedging Competition</b><small>Options hedging bot · 3rd of 16 hedging, 4th overall</small></span>
             <span class="c-ty t-trd">TRD</span>
             <span class="c-fig up">−96%</span><span class="c-meas">Worst-day move vs shares-only hedge</span>
@@ -169,22 +201,22 @@
 
         <article class="row" role="listitem">
           <button class="row-main" type="button" aria-expanded="false">
-            <span class="c-n">3</span><span class="c-tk">OQS1</span>
+            <span class="c-n">5</span><span class="c-tk">OQS1</span>
             <span class="c-name"><b>Open Quant Sprint 01</b><small>Quant crypto researcher · Binance perpetuals</small></span>
             <span class="c-ty t-trd">TRD</span>
-            <span class="c-fig">18</span><span class="c-meas">Tests against the reference code</span>
+            <span class="c-fig">24</span><span class="c-meas">Tests against the reference code</span>
             <span class="c-date">Nov 2026 – Now</span>
           </button>
           <div class="row-more"><div><ul>
             <li>Independently replicated a pairs-trading track on 20 Binance USD-M perpetual futures (1h bars) in a public, audited backtesting harness.</li>
             <li>Implemented a Kalman-filter dynamic hedge ratio (Joseph-form covariance update) and an Engle-Granger cointegration test from the spec.</li>
-            <li>Wrote 18 pytest tests checking my implementation against the merged reference code, covering missing data, look-ahead and edge cases.</li>
+            <li>Wrote 24 pytest tests checking my implementation against the reference code on 3 edge cases: missing data, look-ahead and short samples.</li>
           </ul></div></div>
         </article>
 
         <article class="row" role="listitem">
           <button class="row-main" type="button" aria-expanded="false">
-            <span class="c-n">4</span><span class="c-tk">MSCF</span>
+            <span class="c-n">6</span><span class="c-tk">MSCF</span>
             <span class="c-name"><b>MSCF x CMU Trading Competition</b><small>Volatility and ETF arbitrage bots · Rotman</small></span>
             <span class="c-ty t-trd">TRD</span>
             <span class="c-fig up">$125K</span><span class="c-meas">Median profit per practice heat</span>
@@ -199,7 +231,7 @@
 
         <article class="row" role="listitem">
           <button class="row-main" type="button" aria-expanded="false">
-            <span class="c-n">5</span><span class="c-tk">IFS</span>
+            <span class="c-n">7</span><span class="c-tk">IFS</span>
             <span class="c-name"><b>Introductory Finance Society</b><small>Trade pitch · Pittsburgh, PA</small></span>
             <span class="c-ty t-trd">TRD</span>
             <span class="c-fig up">1st</span><span class="c-meas">Long MOS / short CF pitch</span>
@@ -214,7 +246,7 @@
 
         <article class="row" role="listitem">
           <button class="row-main" type="button" aria-expanded="false">
-            <span class="c-n">6</span><span class="c-tk">SIG</span>
+            <span class="c-n">8</span><span class="c-tk">SIG</span>
             <span class="c-name"><b>Susquehanna International Group</b><small>Quantitative Trading Discovery Program · Bala Cynwyd, PA</small></span>
             <span class="c-ty t-trd">TRD</span>
             <span class="c-fig">SEL</span><span class="c-meas">Selected, first-year cohort</span>
@@ -229,7 +261,7 @@
 
         <article class="row" role="listitem">
           <button class="row-main" type="button" aria-expanded="false">
-            <span class="c-n">7</span><span class="c-tk">NEU</span>
+            <span class="c-n">9</span><span class="c-tk">NEU</span>
             <span class="c-name"><b>AI and Machine Learning Research</b><small>Lead researcher · Northeastern University</small></span>
             <span class="c-ty t-rsh">RSH</span>
             <span class="c-fig">5</span><span class="c-meas">Language models benchmarked</span>
@@ -244,7 +276,7 @@
 
         <article class="row" role="listitem">
           <button class="row-main" type="button" aria-expanded="false">
-            <span class="c-n">8</span><span class="c-tk">BAYM</span>
+            <span class="c-n">10</span><span class="c-tk">BAYM</span>
             <span class="c-name"><b>Baymont by Wyndham</b><small>Finance and operations intern · Milesburg, PA</small></span>
             <span class="c-ty t-rsh">RSH</span>
             <span class="c-fig up">+9.3%</span><span class="c-meas">Total room revenue</span>
@@ -259,7 +291,7 @@
 
         <article class="row" role="listitem">
           <button class="row-main" type="button" aria-expanded="false">
-            <span class="c-n">9</span><span class="c-tk">FBLA</span>
+            <span class="c-n">11</span><span class="c-tk">FBLA</span>
             <span class="c-name"><b>Future Business Leaders of America</b><small>Region president</small></span>
             <span class="c-ty t-ldr">LDR</span>
             <span class="c-fig">1,000+</span><span class="c-meas">Members across 15+ schools</span>
@@ -274,7 +306,7 @@
 
         <article class="row" role="listitem">
           <button class="row-main" type="button" aria-expanded="false">
-            <span class="c-n">10</span><span class="c-tk">CBAS</span>
+            <span class="c-n">12</span><span class="c-tk">CBAS</span>
             <span class="c-name"><b>Catalyst Business Advising Service</b><small>Founder and president · Philadelphia, PA</small></span>
             <span class="c-ty t-ldr">LDR</span>
             <span class="c-fig">15+</span><span class="c-meas">Businesses in 4 countries</span>
@@ -338,9 +370,11 @@
     <section class="panel p-news" id="news" aria-labelledby="news-title">
       <header class="ph"><span class="ph-fn">NEWS</span><h2 class="ph-title" id="news-title">Top headlines</h2></header>
       <ol class="news">
+        <li><time>Dec 2026</time><span>Joins Vineyard Capital as alpha research intern, pricing soccer on Kalshi</span></li>
+        <li><time>Dec 2026</time><span>Wins grant to build a stablecoin payment router for FireWallet (YC F26)</span></li>
         <li><time>Nov 2026</time><span>Singhvi co-founds Burd Capital; weather forecasts beat Kalshi prices on 798 settled reports</span></li>
         <li><time>Nov 2026</time><span>Options hedging bot cuts worst-day move 96% in BSCF x Barclays contest</span></li>
-        <li><time>Nov 2026</time><span>Kalman-filter pairs replication passes 18 tests in Open Quant Sprint 01</span></li>
+        <li><time>Nov 2026</time><span>Kalman-filter pairs replication passes 24 tests in Open Quant Sprint 01</span></li>
         <li><time>Oct 2026</time><span>Long MOS / short CF pair trade takes 1st at IFS trade pitch</span></li>
         <li><time>Sep 2026</time><span>Named Most Active Trader, 1st of 170+, at MSCF x CMU Trading Competition</span></li>
         <li><time>Jun 2026</time><span>Graduates valedictorian of Garnet Valley High School</span></li>
